@@ -256,10 +256,23 @@ tr:last-child td{border-bottom:none;}
   font-family:'Bebas Neue',sans-serif;font-size:1.9rem;cursor:pointer;}
 .mt-key:active{background:var(--border);}
 .mt-key-sub{font-family:'Noto Sans JP',sans-serif;font-size:1.1rem;color:var(--muted);}
+#topbar{display:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 8px;border-bottom:1px solid var(--border);}
+#topbar button{width:100%;height:44px;border-radius:10px;border:1px solid var(--lime);background:var(--card);color:var(--lime);font-size:1.05rem;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.hub-tabs{display:flex;gap:4px;padding:0 8px 12px;}
+.hub-tab{flex:1;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.78rem;padding:0 2px;white-space:nowrap;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.hub-tab.on{border-color:var(--lime);color:var(--lime);background:var(--card2);font-weight:700;}
+.hub-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.hub-p{min-height:78px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Noto Sans JP',sans-serif;}
+.hub-p:disabled{opacity:.35;cursor:default;}
+.hub-n{font-size:1.2rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hub-s{font-size:.95rem;color:var(--lime);}
+.mt-row.me{grid-template-columns:34px 1fr;}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div id="topbar"><button data-testid="to-hub" onclick="go('hub')">☰ プレイヤー一覧へ</button></div>
 
 <!-- ══ SETUP ══ -->
 <div id="page-setup" class="page active">
@@ -270,9 +283,12 @@ tr:last-child td{border-bottom:none;}
   <div class="pad">
     <div id="player-list"></div>
     <button class="add-btn" id="add-btn" onclick="addPlayer()">＋ プレイヤーを追加（最大8名）</button>
-    <button class="btn-main" onclick="go('prematch')">次へ：試合前ハンデ →</button>
+    <button class="btn-main" onclick="go('hub')">決定 → プレイヤー一覧へ</button>
   </div>
 </div>
+
+<!-- ══ PLAYER LIST ══ -->
+<div id="page-hub" class="page"><div id="hub-root"></div></div>
 
 <!-- ══ PREMATCH HANDICAP ══ -->
 <div id="page-prematch" class="page">
@@ -499,6 +515,8 @@ tr:last-child td{border-bottom:none;}
     return {
       version: STATE_VERSION,
       step: 'setup',
+      phase: 'prematch',
+      meView: false,
       oppIdx: 0,
       players: [{ name: '自分' }, { name: 'プレイヤー2' }],
       prematch: [{ sign: 1, total: 0, split: 'even', unit: 1, front: { dir: 'tail' }, back: { dir: 'tail' } }],
@@ -572,7 +590,7 @@ function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 function displayName(i) { return (state.players[i].name || '').trim() || 'プレイヤー' + (i + 1); }
 
 // step name -> render function (filled in by each screen)
-const RENDER = { setup: () => renderPlayers(), prematch: () => renderPrematch(),
+const RENDER = { setup: () => renderPlayers(), hub: () => renderHub(), prematch: () => renderPrematch(),
   front: () => renderMatch('front'), back: () => renderMatch('back'),
   backhcp: () => renderBackHcp(), result: () => buildResult() };
 
@@ -581,8 +599,10 @@ function showStep(step) {
   if (RENDER[step]) RENDER[step]();
   showPage('page-' + step);
 }
-function go(step) {
+function go(step, opts) {
   state.step = step;
+  state.meView = !!(opts && opts.me);
+  if (PHASES.some(p => p[0] === step)) state.phase = step;
   commit();
   showStep(step);
 }
@@ -706,7 +726,7 @@ function mtHcpHtml(o, h, half) {
 // Entry order on a nine: my 9 holes, then the opponent's 9 holes.
 function mtOrder() {
   const from = matchHalf === 'front' ? 0 : 9, o = [];
-  for (const who of ['mine', 'opp']) for (let h = from; h < from + 9; h++) o.push({ who, h });
+  for (const who of state.meView ? ['mine'] : ['mine', 'opp']) for (let h = from; h < from + 9; h++) o.push({ who, h });
   return o;
 }
 function mtRow(c) { return state.scores[c.who === 'mine' ? 0 : state.oppIdx + 1]; }
@@ -735,22 +755,29 @@ function mtDraw() {
   const o = state.oppIdx, from = half === 'front' ? 0 : 9;
   let rows = '';
   for (let h = from; h < from + 9; h++) {
-    rows += `<div class="mt-row"><div class="mt-h">${h + 1}</div>`
-      + mtHcpHtml(o, h, half) + mtCellHtml('mine', h) + mtCellHtml('opp', h) + '</div>';
+    rows += `<div class="mt-row${state.meView ? ' me' : ''}"><div class="mt-h">${h + 1}</div>`
+      + (state.meView ? mtCellHtml('mine', h) : mtHcpHtml(o, h, half) + mtCellHtml('mine', h) + mtCellHtml('opp', h)) + '</div>';
   }
   const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(n => `<button class="mt-key" data-testid="match-key-${n}" onclick="mtKey(${n})">${n}</button>`).join('')
     + `<button class="mt-key mt-key-sub" data-testid="match-key-clear" onclick="mtClear()">消す</button>`
     + `<button class="mt-key mt-key-sub" data-testid="match-key-back" onclick="mtPrev()">◀</button>`;
   const confirmLabel = half === 'front' ? '前半を確定 → 後半のハンデへ' : '後半を確定 → 結果へ';
-  document.getElementById('match-' + half).innerHTML =
-    `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${half === 'front' ? 'FRONT 9 (OUT)' : 'BACK 9 (IN)'}</div>`
-    + `<div class="pm-nav" style="padding:0"><button class="pm-arrow" data-testid="match-prev" onclick="mtMove(-1)" ${o <= 0 ? 'disabled' : ''}>◀</button>`
-    + `<div class="mt-title-wrap" data-testid="match-title"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
-    + `<button class="pm-arrow" data-testid="match-next" onclick="mtMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>▶</button></div></div>`
-    + `<div class="mt-wrap"><div class="mt-row mt-head"><div>H</div><div>ハンデ</div><div>自分</div><div>相手</div></div>${rows}</div>`
-    + `<div class="mt-status" data-testid="match-status">${mtStatus(o, half)}</div>`
-    + `<div class="pad"><button class="btn-main" data-testid="match-confirm" onclick="mtConfirm()" ${mtComplete(half) ? '' : 'disabled'}>${confirmLabel}</button>`
-    + `<button class="mt-back" data-testid="match-back" onclick="mtBack()">← 戻る</button></div>`
+  const me = state.meView;
+  const halfLabel = half === 'front' ? 'FRONT 9 (OUT)' : 'BACK 9 (IN)';
+  const head = me
+    ? `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${halfLabel}</div>`
+      + `<div class="mt-title-wrap" style="padding:0"><span>${esc(displayName(0))}のスコア</span></div></div>`
+      + `<div class="mt-wrap"><div class="mt-row me mt-head"><div>H</div><div>${esc(displayName(0))}</div></div>${rows}</div>`
+    : `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${halfLabel}</div>`
+      + `<div class="pm-nav" style="padding:0"><button class="pm-arrow" data-testid="match-prev" onclick="mtMove(-1)" ${o <= 0 ? 'disabled' : ''}>\u25c0</button>`
+      + `<div class="mt-title-wrap" data-testid="match-title"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
+      + `<button class="pm-arrow" data-testid="match-next" onclick="mtMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>\u25b6</button></div></div>`
+      + `<div class="mt-wrap"><div class="mt-row mt-head"><div>H</div><div>ハンデ</div><div>自分</div><div>相手</div></div>${rows}</div>`
+      + `<div class="mt-status" data-testid="match-status">${mtStatus(o, half)}</div>`;
+  const backLabel = me ? '一覧へ戻る' : half === 'front' ? '試合前ハンデへ戻る' : '後半ハンデへ戻る';
+  document.getElementById('match-' + half).innerHTML = head
+    + `<div class="pad">${me ? '' : `<button class="btn-main" data-testid="match-confirm" onclick="mtConfirm()" ${mtComplete(half) ? '' : 'disabled'}>${confirmLabel}</button>`}`
+    + `<button class="mt-back" data-testid="match-back" onclick="mtBack()">\u2190 ${backLabel}</button></div>`
     + `<div class="mt-pad">${keys}</div>`;
 }
 function mtMove(d) {
@@ -780,9 +807,10 @@ function mtPrev() {
   mtCursor = ord[Math.max(0, i - 1)];
   mtDraw();
 }
-function mtConfirm() {
-  if (!mtComplete(matchHalf)) return;
-  if (matchHalf === 'front') {
+function mtConfirm(half) {
+  half = half || matchHalf;
+  if (!mtComplete(half)) return;
+  if (half === 'front') {
     state.frontConfirmed = true;
     if (!state.backConfirmed) {
       state.addOpts.forEach((a, o) => { a.stackUnit = state.prematch[o].unit; });
@@ -792,7 +820,7 @@ function mtConfirm() {
   }
   else { state.backConfirmed = true; go('result'); }
 }
-function mtBack() { go(matchHalf === 'front' ? 'prematch' : 'backhcp'); }
+function mtBack() { go(state.meView ? 'hub' : matchHalf === 'front' ? 'prematch' : 'backhcp'); }
 
 // ═══════════════ BACK HANDICAP (前半終了後の追加) ═══════════════
 function bhProposal(o) {
@@ -848,7 +876,7 @@ function renderBackHcp() {
     + `<select data-testid="backhcp-stack-unit" onchange="bhOpt('stackUnit',this.value)"><option value="1" ${opts.stackUnit === 1 ? 'selected' : ''}>1打ずつ</option><option value="0.5" ${opts.stackUnit === 0.5 ? 'selected' : ''}>0.5打ずつ</option></select></div></div>`
     + `<div class="mt-wrap">${rows}</div>`
     + `<div class="pad"><button class="btn-main" data-testid="backhcp-confirm" onclick="bhConfirm()">後半の入力へ →</button>`
-    + `<button class="mt-back" data-testid="backhcp-back" onclick="go('front')">\u2190 前半に戻る</button></div>`;
+    + `<button class="mt-back" data-testid="backhcp-back" onclick="go('front')">\u2190 前半の入力へ戻る</button></div>`;
 }
 function bhMove(d) {
   state.oppIdx = Math.max(0, Math.min(state.prematch.length - 1, state.oppIdx + d));
@@ -877,6 +905,54 @@ function bhReview() {
 function bhConfirm() {
   state.backConfirmed = true;
   go('back');
+}
+
+// ═══════════════ PLAYER LIST (トップ) ═══════════════
+const PHASES = [['prematch', '試合前'], ['front', '前半'], ['backhcp', '後半ハンデ'], ['back', '後半'], ['result', '結果']];
+function hubCount(row, half) {
+  const from = half === 'front' ? 0 : 9;
+  return row.slice(from, from + 9).filter(v => v !== null).length;
+}
+function hubStatus(ph, oi) {
+  if (oi === 'me') return ph === 'front' || ph === 'back' ? `${ph === 'front' ? '前半' : '後半'} ${hubCount(state.scores[0], ph)}/9` : '';
+  const p = state.prematch[oi];
+  if (ph === 'prematch') return p.total > 0 ? (p.sign > 0 ? 'もらう ' : '与える ') + p.total : '未設定';
+  if (ph === 'front' || ph === 'back') return `${ph === 'front' ? '前半' : '後半'} ${hubCount(state.scores[oi + 1], ph)}/9`;
+  if (ph === 'backhcp') {
+    if (!state.frontConfirmed) return '前半が未確定';
+    const d = bhProposal(oi).diff;
+    return d < 0 ? `前半 ${-d}ダウン` : d > 0 ? `前半 ${d}アップ` : '前半 引き分け';
+  }
+  return '';
+}
+function renderHub() {
+  const ph = state.phase || 'prematch';
+  const scoring = ph === 'front' || ph === 'back';
+  const btn = (testid, name, status, disabled, onclick) =>
+    `<button class="hub-p" data-testid="${testid}" ${disabled ? 'disabled' : ''} onclick="${onclick}"><span class="hub-n">${name}</span><span class="hub-s">${status}</span></button>`;
+  let players = btn('hub-player-me', esc(displayName(0)), hubStatus(ph, 'me') || '–', !scoring, "hubPick('me')");
+  for (let o = 0; o < state.prematch.length; o++) {
+    players += btn('hub-player-' + o, esc(displayName(o + 1)), hubStatus(ph, o), ph === 'result', `hubPick(${o})`);
+  }
+  const tabs = PHASES.map(([id, label]) => `<button class="hub-tab${id === ph ? ' on' : ''}" data-testid="hub-phase-${id}" onclick="hubPhase('${id}')">${label}</button>`).join('');
+  let extra = '';
+  if (scoring) {
+    extra = `<button class="btn-main" data-testid="hub-confirm" ${mtComplete(ph) ? '' : 'disabled'} onclick="mtConfirm('${ph}')">${ph === 'front' ? '前半を確定 → 後半ハンデへ' : '後半を確定 → 結果へ'}</button>`;
+  } else if (ph === 'result') {
+    extra = `<button class="btn-main" data-testid="hub-open-result" onclick="go('result')">結果を見る →</button>`;
+  }
+  document.getElementById('hub-root').innerHTML =
+    `<div class="hcp-page-header"><div class="hcp-page-title">プレイヤー一覧</div><div class="hcp-page-sub">段階を選び、名前を押して入力します。</div></div>`
+    + `<div class="hub-tabs">${tabs}</div><div class="pad"><div class="hub-list">${players}</div>${extra}`
+    + `<button class="mt-back" data-testid="hub-setup" onclick="go('setup')">← 登録（名前を直す）へ戻る</button></div>`;
+}
+function hubPhase(p) { state.phase = p; commit(); renderHub(); }
+function hubPick(who) {
+  const ph = state.phase || 'prematch';
+  if (ph === 'result') return;
+  if (who === 'me') { if (ph === 'front' || ph === 'back') go(ph, { me: true }); return; }
+  state.oppIdx = who;
+  go(ph);
 }
 
 // ═══════════════ SETUP ═══════════════
@@ -1089,6 +1165,7 @@ function showPage(id) {
     p.style.display = '';
   });
   el.classList.add('active');
+  document.getElementById('topbar').style.display = (id === 'page-setup' || id === 'page-hub') ? 'none' : 'block';
   window.scrollTo(0, 0);
 }
 
