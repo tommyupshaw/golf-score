@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<!-- saved from url=(0045)file:///C:/Users/tommy/Downloads/index_6.html -->
-<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>⛳ Golf Score</title>
-<link href="./index_files/css2" rel="stylesheet">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a120e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Golf Score">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a120e;--surface:#111c16;--card:#162019;--card2:#1a2820;
@@ -50,59 +60,12 @@ select{width:100%;height:42px;margin-bottom:16px;}
   font-family:'Noto Sans JP',sans-serif;}
 .add-btn:hover{border-color:var(--green);color:var(--green);}
 
-/* ── PAR INPUT PAGE ── */
-.par-preset-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);
-  border-radius:8px;padding:7px 14px;font-size:.78rem;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
-.par-preset-btn:active{background:var(--border);color:var(--text);}
-.par-section-label{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.2em;
-  color:var(--muted);padding:4px 0 8px;display:flex;align-items:center;gap:8px;}
-.par-section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-.par-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-bottom:8px;}
-.par-cell{display:flex;flex-direction:column;align-items:center;gap:2px;}
-.par-cell-label{font-size:.58rem;color:var(--muted);font-family:'Bebas Neue',sans-serif;letter-spacing:.05em;}
-.par-stepper{display:flex;flex-direction:column;align-items:center;background:var(--surface);
-  border-radius:6px;width:100%;}
-.par-up,.par-dn{background:transparent;border:none;color:var(--muted);font-size:.7rem;
-  cursor:pointer;padding:2px 0;width:100%;text-align:center;-webkit-tap-highlight-color:transparent;line-height:1.2;}
-.par-up:active,.par-dn:active{background:var(--border);}
-.par-val{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--lime);padding:2px 0;
-  width:100%;text-align:center;}
-.par-subtotal-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;
-  border-top:1px solid var(--border);}
-.par-subtotal-label{font-size:.7rem;color:var(--muted);letter-spacing:.1em;font-family:'Bebas Neue',sans-serif;}
-.par-subtotal-val{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);}
 
 
 .hcp-page-header{padding:20px 16px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;}
 .hcp-page-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;color:var(--lime);}
 .hcp-page-sub{font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.5;}
-.hcp-note{background:var(--card);border:1px solid var(--border);border-radius:10px;
-  padding:10px 14px;margin:0 16px 14px;font-size:.85rem;color:var(--muted);line-height:1.6;}
-.hcp-note b{color:var(--text);}
 /* ── HANDICAP INPUT - 縦レイアウト ── */
-.hcp-table-wrap{overflow-x:auto;margin:0 16px 20px;}
-.hcp-table{width:100%;border-collapse:collapse;table-layout:fixed;}
-.hcp-table th{background:var(--surface);padding:8px 3px;text-align:center;
-  font-size:.9rem;font-weight:700;border-bottom:2px solid var(--border);
-  border-right:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hcp-table th.th-hole{width:44px;font-family:'Bebas Neue',sans-serif;font-size:.95rem;
-  letter-spacing:.05em;color:var(--muted);}
-.hcp-table th.th-player{font-family:'Noto Sans JP',sans-serif;}
-.hcp-table td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--border)11;
-  border-right:1px solid var(--border)22;}
-.hcp-table tr.tr-out-sep td{border-top:2px solid var(--border);}
-.hcp-table td.td-hole{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;
-  color:var(--muted);background:var(--surface);}
-.hcp-stepper{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;}
-.hcp-sv{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;min-width:32px;
-  text-align:center;line-height:1.2;}
-.hcp-sb{display:flex;justify-content:center;}
-.hcp-sb button{background:var(--surface);border:1px solid var(--border);color:var(--text);
-  border-radius:4px;font-size:1rem;cursor:pointer;padding:6px 9px;
-  -webkit-tap-highlight-color:transparent;line-height:1;font-weight:700;}
-.hcp-sb button:active{background:var(--border);}
-.hcp-group-label{font-size:.72rem;color:var(--muted);padding:8px 16px 4px;
-  font-family:'Bebas Neue',sans-serif;letter-spacing:.15em;}
 
 /* ── SCORE ENTRY PAGE (player-by-player) ── */
 .se-header{background:var(--surface);border-bottom:1px solid var(--border);
@@ -128,7 +91,6 @@ select{width:100%;height:42px;margin-bottom:16px;}
 .hole-row:last-child{border-bottom:none;}
 .hole-info{display:flex;flex-direction:column;width:50px;flex-shrink:0;}
 .hole-num-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--lime);line-height:1;}
-.hole-par-label{font-size:.75rem;color:var(--muted);}
 .hole-hcp-label{font-size:.72rem;color:var(--blue);min-height:.9rem;}
 .score-stepper{display:flex;align-items:center;background:var(--surface);
   border-radius:10px;overflow:hidden;flex:1;}
@@ -136,7 +98,6 @@ select{width:100%;height:42px;margin-bottom:16px;}
   font-size:1.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
   -webkit-tap-highlight-color:transparent;flex-shrink:0;}
 .step-btn:active{background:var(--border);}
-.step-val{flex:1;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--text);}
 .score-badge{width:62px;text-align:center;flex-shrink:0;}
 .sbadge{font-size:.75rem;font-weight:700;padding:3px 4px;border-radius:4px;
   letter-spacing:.06em;display:inline-block;width:100%;text-align:center;}
@@ -205,7 +166,6 @@ th{background:var(--surface);padding:8px 4px;text-align:center;color:var(--muted
 td{padding:7px 3px;text-align:center;border-bottom:1px solid var(--border);font-size:.88rem;}
 tr:last-child td{border-bottom:none;}
 .td-h{color:var(--muted);font-size:.82rem;}
-.td-p{color:var(--muted);}
 .td-eagle{color:var(--gold);font-weight:700;}
 .td-birdie{color:var(--green);font-weight:700;}
 .td-bogey{color:#e98080;}
@@ -213,15 +173,89 @@ tr:last-child td{border-bottom:none;}
 .td-gross{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--lime);}
 .td-hcp{font-size:.78rem;color:var(--blue);}
 .tr-sep td{border-top:2px solid var(--border);}
-.btn-recalc{width:100%;background:transparent;border:1px solid var(--green);color:var(--green);
-  border-radius:10px;padding:13px;font-size:.95rem;font-weight:700;cursor:pointer;
-  font-family:'Noto Sans JP',sans-serif;margin-top:4px;margin-bottom:4px;}
 .btn-edit-score{width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);
   border-radius:10px;padding:12px;font-size:.92rem;font-weight:700;cursor:pointer;
   font-family:'Noto Sans JP',sans-serif;margin-bottom:16px;}
 .btn-edit-score:active{background:var(--border);}
 .btn-restart{width:100%;background:var(--border);color:var(--text);border:none;border-radius:12px;
   padding:14px;font-size:1rem;font-weight:700;margin-top:20px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+#resume-dialog{position:fixed;inset:0;background:#000000b0;display:none;align-items:center;justify-content:center;z-index:100;padding:16px;}
+.dlg{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;width:100%;max-width:340px;}
+.dlg-title{font-weight:700;font-size:1.1rem;margin-bottom:6px;color:var(--lime);}
+.dlg-text{font-size:1rem;color:var(--muted);margin-bottom:16px;}
+.dlg-sub{width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;
+  padding:14px;font-size:1rem;cursor:pointer;margin-top:8px;font-family:'Noto Sans JP',sans-serif;}
+
+/* ── PREMATCH ── */
+.pm-nav{display:flex;align-items:center;gap:8px;padding:0 16px 12px;}
+.pm-arrow{width:56px;height:52px;border-radius:12px;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-size:1.4rem;cursor:pointer;}
+.pm-arrow:disabled{opacity:.25;cursor:default;}
+.pm-title{flex:1;text-align:center;font-size:1.25rem;font-weight:700;color:var(--lime);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pm-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.pm-lab{font-size:1rem;color:var(--muted);min-width:76px;}
+.pm-row select{flex:1;font-size:1.05rem;padding:12px;}
+.pm-total{display:flex;align-items:center;gap:6px;flex:1;}
+.pm-total input{flex:1;min-width:0;text-align:center;font-size:1.4rem;padding:8px;}
+.pm-b{width:46px;height:46px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-size:1.4rem;cursor:pointer;flex:none;}
+.pm-b:active{background:var(--border);}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px;}
+.pm-colhead{font-family:'Bebas Neue',sans-serif;letter-spacing:.2em;color:var(--muted);font-size:1rem;margin-bottom:4px;}
+.pm-cell{display:flex;align-items:center;gap:3px;margin-bottom:6px;}
+.pm-h{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;width:24px;text-align:right;color:var(--muted);flex:none;}
+.pm-v{flex:1;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;min-width:36px;color:var(--muted);}
+.pm-v.hcp-pos{color:var(--green);}
+.pm-v.hcp-neg{color:var(--red);}
+.pm-v.hcp-zero{color:var(--muted);}
+
+/* ── MATCH ENTRY ── */
+.mt-title-wrap{flex:1;min-width:0;overflow:hidden;text-align:center;}
+.mt-title-wrap span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:1.25rem;font-weight:700;color:var(--lime);}
+.mt-half{font-family:'Bebas Neue',sans-serif;letter-spacing:.2em;color:var(--muted);font-size:1.1rem;
+  text-align:center;margin-bottom:4px;}
+.mt-wrap{padding:0 6px;}
+.mt-row{display:grid;grid-template-columns:26px 76px 1fr 1fr;gap:2px;align-items:center;
+  border-bottom:1px solid var(--border);padding:3px 0;}
+.mt-row.mt-head{font-size:.95rem;color:var(--muted);text-align:center;padding:6px 0;}
+.mt-h{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--muted);text-align:right;}
+.mt-hcp{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;line-height:1.1;}
+.mt-hcp small{display:block;white-space:nowrap;font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--muted);}
+.mt-hcp.hcp-pos{color:var(--green);}
+.mt-hcp.hcp-neg{color:var(--red);}
+.mt-hcp.hcp-zero{color:var(--muted);}
+.mt-step{display:flex;align-items:center;justify-content:center;gap:1px;}
+.mt-step .pm-b{width:44px;height:44px;}
+.mt-val{min-width:34px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;}
+.mt-status{margin:14px 16px 6px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:2.4rem;
+  letter-spacing:.08em;color:var(--lime);}
+.mt-back{width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;
+  padding:14px;font-size:1rem;cursor:pointer;margin-top:8px;font-family:'Noto Sans JP',sans-serif;}
+.btn-main:disabled{opacity:.35;cursor:default;}
+
+/* ── BACK HANDICAP ── */
+.bh-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding:4px 0;}
+.bh-val{flex:1;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1.05;}
+.bh-val small{display:block;font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--muted);white-space:nowrap;}
+.bh-val.hcp-pos{color:var(--green);}
+.bh-val.hcp-neg{color:var(--red);}
+.bh-val.hcp-zero{color:var(--muted);}
+.bh-result{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.06em;color:var(--lime);margin:4px 16px 10px;}
+.bh-note{margin:0 16px 12px;padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--gold);font-size:1rem;line-height:1.5;}
+.bh-note button{margin-top:8px;}
+.bh-warn{border-color:var(--red);color:var(--red);}
+.bh-hint{font-size:.9rem;color:var(--muted);margin:0 16px 10px;line-height:1.5;}
+.mt-cell{height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;cursor:pointer;margin:0 2px;}
+.mt-cell.mt-cur{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime);background:var(--card2);}
+.mt-pad{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;
+  background:var(--bg);border-top:1px solid var(--border);margin-top:12px;}
+.mt-key{height:54px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);
+  font-family:'Bebas Neue',sans-serif;font-size:1.9rem;cursor:pointer;}
+.mt-key:active{background:var(--border);}
+.mt-key-sub{font-family:'Noto Sans JP',sans-serif;font-size:1.1rem;color:var(--muted);}
 </style>
 </head>
 <body>
@@ -234,97 +268,88 @@ tr:last-child td{border-bottom:none;}
   </div>
   <div class="sec-label">プレイヤー</div>
   <div class="pad">
-    <div id="player-list">
-    <div class="player-row">
-      <div class="p-dot" style="background:#a3e63522;color:#a3e635">1</div>
-      <input type="text" value="自分" placeholder="名前" oninput="players[0].name=this.value;refreshTabName(0)">
-      
-    </div>
-    <div class="player-row">
-      <div class="p-dot" style="background:#60a5fa22;color:#60a5fa">2</div>
-      <input type="text" value="プレイヤー2" placeholder="名前" oninput="players[1].name=this.value;refreshTabName(1)">
-      
-    </div></div>
+    <div id="player-list"></div>
     <button class="add-btn" id="add-btn" onclick="addPlayer()">＋ プレイヤーを追加（最大8名）</button>
-    <button class="btn-main" onclick="goToPar()">次へ：PAR入力 →</button>
+    <button class="btn-main" onclick="go('prematch')">次へ：試合前ハンデ →</button>
   </div>
 </div>
 
-<!-- ══ PAR INPUT ══ -->
-<div id="page-par" class="page">
+<!-- ══ PREMATCH HANDICAP ══ -->
+<div id="page-prematch" class="page">
   <div class="hcp-page-header">
-    <div class="hcp-page-title">コースPAR入力</div>
-    <div class="hcp-page-sub">各ホールのPARを設定してください</div>
+    <div class="hcp-page-title">試合前ハンデ</div>
+    <div class="hcp-page-sub">相手ごとに、試合前に決まったハンデを入れます。</div>
   </div>
-  <div class="pad" style="margin-bottom:12px;">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="par-preset-btn" onclick="applyParPreset([4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4])">全PAR4 (72)</button>
-      <button class="par-preset-btn" onclick="applyParPreset([4,4,3,4,5,3,4,5,4,4,4,3,4,5,3,4,5,4])">標準 (72)</button>
+  <div class="pm-nav">
+    <button class="pm-arrow" data-testid="prematch-prev" onclick="pmMove(-1)">◀</button>
+    <div class="pm-title" data-testid="prematch-title"></div>
+    <button class="pm-arrow" data-testid="prematch-next" onclick="pmMove(1)">▶</button>
+  </div>
+  <div class="pad">
+    <div class="pm-row">
+      <div class="pm-lab">どちらが</div>
+      <select data-testid="prematch-sign" onchange="pmSet('sign',this.value)">
+        <option value="1">自分がもらう</option>
+        <option value="-1">自分が与える</option>
+      </select>
     </div>
-  </div>
-  <div class="par-grid-wrap pad">
-    <div class="par-section-label">OUT</div>
-    <div class="par-grid" id="par-grid-out"></div>
-    <div class="par-subtotal-row">
-      <span class="par-subtotal-label">OUT PAR</span>
-      <span class="par-subtotal-val" id="par-out-total">—</span>
-    </div>
-    <div class="par-section-label" style="margin-top:12px">IN</div>
-    <div class="par-grid" id="par-grid-in"></div>
-    <div class="par-subtotal-row">
-      <span class="par-subtotal-label">IN PAR</span>
-      <span class="par-subtotal-val" id="par-in-total">—</span>
-    </div>
-    <div class="par-subtotal-row" style="border-top:2px solid var(--border);margin-top:4px;padding-top:8px">
-      <span class="par-subtotal-label" style="color:var(--lime)">TOTAL PAR</span>
-      <span class="par-subtotal-val" style="color:var(--lime);font-size:1.5rem" id="par-total">—</span>
-    </div>
-  </div>
-  <div class="pad" style="margin-top:16px;">
-    <button class="btn-main" onclick="goToHcp()">次へ：ハンデ入力 →</button>
-    <div style="height:8px"></div>
-    <button style="width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);
-      border-radius:10px;padding:12px;font-size:.85rem;cursor:pointer;font-family:&#39;Noto Sans JP&#39;,sans-serif;" onclick="showPage(&#39;page-setup&#39;)">← プレイヤー設定に戻る</button>
-  </div>
-</div>
-
-<!-- ══ HANDICAP ══ -->
-<div id="page-hcp" class="page">
-  <div class="hcp-page-header">
-    <div class="hcp-page-title">ホール別ハンデ入力</div>
-    <div class="hcp-page-sub">各ホールのハンデを設定（+で${players[0] ? players[0].name : 'P1'}がもらう）</div>
-  </div>
-  <div class="hcp-note">
-    <b style="color:var(--green)">プラス（＋）</b>：P1がハンデをもらう（有利）<br>
-    <b style="color:var(--red)">マイナス（−）</b>：P1がハンデを与える（不利）　／　0.5刻み
-  </div>
-  <div id="hcp-blocks"></div>
-  <div class="pad" style="margin-top:8px;">
-    <button class="btn-main" onclick="goToScore()">⛳ スコア入力へ →</button>
-    <div style="height:8px"></div>
-    <button style="width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);
-      border-radius:10px;padding:12px;font-size:.85rem;cursor:pointer;font-family:&#39;Noto Sans JP&#39;,sans-serif;" onclick="showPage(&#39;page-par&#39;)">← PAR入力に戻る</button>
-  </div>
-</div>
-
-<!-- ══ SCORE ENTRY ══ -->
-<div id="page-score" class="page">
-  <div class="se-header">
-    <div class="se-title-row">
-      <div>
-        <div class="se-page-title" id="se-player-name">プレイヤー1</div>
-        <div style="font-size:.68rem;color:var(--muted)" id="se-player-sub"></div>
+    <div class="pm-row">
+      <div class="pm-lab">ハンデ合計</div>
+      <div class="pm-total">
+        <button class="pm-b" data-testid="prematch-total-minus" onclick="pmTotalStep(-0.5)">−</button>
+        <input type="number" inputmode="decimal" min="0" max="18" step="0.5" data-testid="prematch-total"
+               oninput="pmSet('total',this.value)">
+        <button class="pm-b" data-testid="prematch-total-plus" onclick="pmTotalStep(0.5)">＋</button>
       </div>
-      <div class="se-total-badge"><span id="se-total">0</span><small>打</small></div>
     </div>
-    <div class="player-tabs" id="player-tabs"></div>
+    <div class="pm-row">
+      <div class="pm-lab">前半・後半</div>
+      <select data-testid="prematch-split" onchange="pmSet('split',this.value)">
+        <option value="even">前半＝後半</option>
+        <option value="front-more">前半が多め</option>
+        <option value="back-more">後半が多め</option>
+        <option value="half">0.5ずつ半分</option>
+      </select>
+    </div>
+    <div class="pm-row">
+      <div class="pm-lab">① 刻み</div>
+      <select data-testid="prematch-unit" onchange="pmSet('unit',this.value)">
+        <option value="1">1打ずつ</option>
+        <option value="0.5">0.5打ずつ</option>
+      </select>
+    </div>
+    <div class="pm-row">
+      <div class="pm-lab">② 前半</div>
+      <select data-testid="prematch-front-dir" onchange="pmSet('front-dir',this.value)">
+        <option value="head">頭から</option>
+        <option value="tail">尻から</option>
+      </select>
+    </div>
+    <div class="pm-row">
+      <div class="pm-lab">② 後半</div>
+      <select data-testid="prematch-back-dir" onchange="pmSet('back-dir',this.value)">
+        <option value="head">頭から</option>
+        <option value="tail">尻から</option>
+      </select>
+    </div>
   </div>
-  <div class="hole-list" id="hole-list"></div>
-  <div class="bottom-nav">
-    <button class="btn-prev-p" id="btn-prev-p" onclick="prevPlayer()">‹</button>
-    <button class="btn-next-p" id="btn-next-p" onclick="nextPlayer()">次のプレイヤー →</button>
+  <div class="sec-label">ホール別（＋−で0.5ずつ手直し）</div>
+  <div class="pm-grid">
+    <div><div class="pm-colhead">OUT</div><div id="pm-out"></div></div>
+    <div><div class="pm-colhead">IN</div><div id="pm-in"></div></div>
+  </div>
+  <div class="pad">
+    <button class="btn-main" data-testid="prematch-done" onclick="go('front')">次へ：前半の入力 →</button>
+    <button class="mt-back" data-testid="prematch-back" onclick="go('setup')">← 登録に戻る</button>
   </div>
 </div>
+
+<!-- ══ MATCH ENTRY (front / back) ══ -->
+<div id="page-front" class="page"><div id="match-front"></div></div>
+<div id="page-back" class="page"><div id="match-back"></div></div>
+
+<!-- ══ BACK HANDICAP ══ -->
+<div id="page-backhcp" class="page"><div id="backhcp-root"></div></div>
 
 <!-- ══ RESULT ══ -->
 <div id="page-result" class="page">
@@ -333,400 +358,575 @@ tr:last-child td{border-bottom:none;}
     <div class="res-sub" id="res-sub"></div>
     <div id="ranking"></div>
     <div class="divider"></div>
-    <div class="sec-label" style="margin-left:0" id="res-hcp-title">ホール別ハンデ</div>
-    <div style="font-size:.72rem;color:var(--muted);padding:0 0 10px;line-height:1.6" id="res-hcp-note"></div>
-    <div id="res-hcp-blocks"></div>
-    <button class="btn-recalc" onclick="recalcFromResult()">ハンデを変更して再計算 →</button>
-    <div class="divider"></div>
     <div class="sec-label" style="margin-left:0">マッチプレイ（P1 vs 各プレイヤー）</div>
     <div id="match-section"></div>
     <div class="divider"></div>
     <div class="sec-label" style="margin-left:0">スコアカード</div>
     <div class="table-wrap"><table id="sc-table"></table></div>
-    <button class="btn-edit-score" onclick="goBackToScore()">✏️ スコアを修正する</button>
-    <button class="btn-restart" onclick="restart()">🔄 もう一度プレイ</button>
+    <button class="btn-edit-score" data-testid="result-edit-front" onclick="go('front')">✏️ 前半のスコアを修正する</button>
+    <button class="btn-edit-score" data-testid="result-edit-back" onclick="go('back')">✏️ 後半のスコアを修正する</button>
+    <button class="btn-restart" data-testid="result-restart" onclick="restart()">🔄 もう一度プレイ</button>
   </div>
 </div>
 
 </div>
+
+<div id="resume-dialog" role="dialog" aria-modal="true">
+  <div class="dlg">
+    <div class="dlg-title">前回の入力が残っています</div>
+    <div class="dlg-text">続きから始めますか？</div>
+    <button class="btn-main" data-testid="resume-continue">続きから</button>
+    <button class="dlg-sub" data-testid="resume-new">新しく始める</button>
+  </div>
+</div>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Handicap = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  // Hole indices 0-8 = front (OUT), 9-17 = back (IN). Handicap sign: + = P1 receives, - = P1 gives.
+
+  function splitPrematch(total, mode) {
+    if (mode === 'front-more') {
+      const front = Math.min(total, Number.isInteger(total) ? Math.ceil(total / 2) : Math.ceil(total) / 2);
+      return { front, back: total - front };
+    }
+    if (mode === 'back-more') {
+      const back = Math.min(total, Number.isInteger(total) ? Math.ceil(total / 2) : Math.ceil(total) / 2);
+      return { front: total - back, back };
+    }
+    if (mode === 'even') {
+      if (!Number.isInteger(total) || total % 2 !== 0) throw new RangeError('even split needs an even integer total');
+      return { front: total / 2, back: total / 2 };
+    }
+    if (mode === 'half') {
+      if ((total / 2) * 2 % 1 !== 0) throw new RangeError('half split needs total/2 to be a multiple of 0.5');
+      return { front: total / 2, back: total / 2 };
+    }
+    throw new RangeError('unknown split mode: ' + mode);
+  }
+
+  // Place `amount` (unsigned) on one nine, `unit` per hole, starting at the head or tail end.
+  // A remainder smaller than `unit` goes on the next hole; more than 9 holes wraps around from the same end.
+  function placeHalf({ amount, unit, dir }) {
+    const out = new Array(9).fill(0);
+    const order = dir === 'head' ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1, 0];
+    let remaining = amount;
+    for (let pos = 0; remaining > 1e-9; pos++) {
+      const give = Math.min(unit, remaining);
+      out[order[pos % 9]] += give;
+      remaining -= give;
+    }
+    return out;
+  }
+
+  function buildPrematch({ sign, total, split, unit, front, back }) {
+    const parts = splitPrematch(total, split);
+    const f = placeHalf({ amount: parts.front, unit, dir: front.dir });
+    const b = placeHalf({ amount: parts.back, unit, dir: back.dir });
+    return f.concat(b).map(v => (v === 0 ? 0 : sign * v));
+  }
+
+  // Result of one hole from P1's view, or null when either score is missing.
+  // h is the signed total handicap: + = P1 receives h strokes, - = the opponent receives |h|.
+  function holeResult(mine, opp, h) {
+    if (mine === null || mine === undefined || opp === null || opp === undefined) return null;
+    const p1 = mine - Math.max(0, h);
+    const o = opp - Math.max(0, -h);
+    return p1 < o ? 'w' : p1 > o ? 'l' : 'd';
+  }
+
+  // Front nine (holes 0-8) only. Holes with a missing score are not counted.
+  function frontDiff(mine, opp, hcp) {
+    const r = { w: 0, l: 0, d: 0, diff: 0, counted: 0 };
+    for (let i = 0; i < 9; i++) {
+      const res = holeResult(mine[i], opp[i], hcp[i]);
+      if (res === null) continue;
+      r[res]++;
+      r.counted++;
+    }
+    r.diff = r.w - r.l;
+    return r;
+  }
+
+  // Back-nine additions after the front nine. diff < 0: P1 is down and receives (+); diff > 0: opponent receives (-).
+  // Fills holes that carry no handicap first (from the chosen end, `unit` each), then stacks on same-sign holes.
+  function proposeAdd({ diff, base, unit, from, stackUnit }) {
+    const add = new Array(9).fill(0);
+    const warnings = [];
+    if (diff === 0) return { add, warnings };
+    const sign = diff < 0 ? 1 : -1;
+    const order = from === 'head' ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1, 0];
+    let remaining = Math.abs(diff);
+    for (const i of order.filter(k => base[k] === 0)) {
+      if (remaining <= 1e-9) break;
+      const give = Math.min(unit, remaining);
+      add[i] += give;
+      remaining -= give;
+    }
+    if (remaining > 1e-9) {
+      let eligible = order.filter(k => { const t = sign * base[k] + add[k]; return t > 0; });
+      if (eligible.length === 0) { eligible = order; warnings.push('cancelled'); }
+      const step = stackUnit || unit;
+      for (let pos = 0; remaining > 1e-9; pos++) {
+        const give = Math.min(step, remaining);
+        add[eligible[pos % eligible.length]] += give;
+        remaining -= give;
+      }
+    }
+    return { add: add.map(v => (v === 0 ? 0 : sign * v)), warnings };
+  }
+
+  function sumHcp(base, add) {
+    return base.map((v, i) => v + (add[i] || 0));
+  }
+
+  return { splitPrematch, placeHalf, buildPrematch, holeResult, frontDiff, proposeAdd, sumHcp };
+});
+
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Store = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const STORAGE_KEY = 'golf-score-v17';
+  const STATE_VERSION = 1;
+
+  function zeros(n) { return new Array(n).fill(0); }
+
+  function newState() {
+    return {
+      version: STATE_VERSION,
+      step: 'setup',
+      oppIdx: 0,
+      players: [{ name: '自分' }, { name: 'プレイヤー2' }],
+      prematch: [{ sign: 1, total: 0, split: 'even', unit: 1, front: { dir: 'tail' }, back: { dir: 'tail' } }],
+      hcpBase: [zeros(18)],
+      hcpAdd: [zeros(18)],
+      addOpts: [{ from: 'tail', stackUnit: 1 }],
+      scores: [new Array(18).fill(null), new Array(18).fill(null)],
+      frontConfirmed: false,
+      backConfirmed: false,
+    };
+  }
+
+  function save(storage, state) {
+    try { storage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
+  }
+
+  function load(storage) {
+    try {
+      const raw = storage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return obj && obj.version === STATE_VERSION ? obj : null;
+    } catch (e) { return null; }
+  }
+
+  function clear(storage) {
+    try { storage.removeItem(STORAGE_KEY); } catch (e) { /* nothing to do */ }
+  }
+
+  // New state for `n` players (n >= 2). Keeps names and step; per-opponent and score data are rebuilt empty.
+  function resize(state, n) {
+    const fresh = newState();
+    const nOpp = n - 1;
+    const players = [];
+    for (let i = 0; i < n; i++) players.push({ name: state.players[i] ? state.players[i].name : 'プレイヤー' + (i + 1) });
+    return Object.assign({}, state, {
+      oppIdx: 0,
+      players,
+      prematch: Array.from({ length: nOpp }, () => JSON.parse(JSON.stringify(fresh.prematch[0]))),
+      hcpBase: Array.from({ length: nOpp }, () => zeros(18)),
+      hcpAdd: Array.from({ length: nOpp }, () => zeros(18)),
+      addOpts: Array.from({ length: nOpp }, () => Object.assign({}, fresh.addOpts[0])),
+      scores: Array.from({ length: n }, () => new Array(18).fill(null)),
+      frontConfirmed: false,
+      backConfirmed: false,
+    });
+  }
+
+  // True once anything the user typed after the player/PAR setup would be lost by a resize.
+  function hasInput(state) {
+    const nonZero = rows => rows.some(r => r.some(v => v !== 0));
+    return state.scores.some(r => r.some(v => v !== null))
+      || state.prematch.some(p => p.total > 0)
+      || nonZero(state.hcpBase) || nonZero(state.hcpAdd)
+      || state.frontConfirmed || state.backConfirmed;
+  }
+
+  return { STORAGE_KEY, STATE_VERSION, newState, save, load, clear, resize, hasInput };
+});
+
+</script>
 <script>
 // ═══════════════ STATE ═══════════════
 const PC = ['#a3e635','#60a5fa','#f87171','#fbbf24','#c084fc','#34d399','#fb923c','#e879f9'];
-const BASE_PARS = [4,4,4,4,4,4,4,4,4, 4,4,4,4,4,4,4,4,4];
 
-let players = [];
-let hcpPerHole = [];   // [oppIdx][holeIdx]  oppIdx=0 → players[1]
-let scores = [];       // [playerIdx][holeIdx]
-let pars = [];
-let totalHoles = 18;
-let holeOffset = 0;
-let curPlayer = 0;     // which player tab is active in score entry
+let state = Store.newState();
+const ls = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+
+function commit() { Store.save(ls, state); }
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function displayName(i) { return (state.players[i].name || '').trim() || 'プレイヤー' + (i + 1); }
+
+// step name -> render function (filled in by each screen)
+const RENDER = { setup: () => renderPlayers(), prematch: () => renderPrematch(),
+  front: () => renderMatch('front'), back: () => renderMatch('back'),
+  backhcp: () => renderBackHcp(), result: () => buildResult() };
+
+function showStep(step) {
+  if (!document.getElementById('page-' + step)) step = 'setup';
+  if (RENDER[step]) RENDER[step]();
+  showPage('page-' + step);
+}
+function go(step) {
+  state.step = step;
+  commit();
+  showStep(step);
+}
+window.__golf = { get state() { return state; }, go, commit, displayName };
+
+// ═══════════════ PREMATCH HANDICAP ═══════════════
+function pmSplitOk(total, split) {
+  if (split === 'even') return Number.isInteger(total) && total % 2 === 0;
+  if (split === 'half') return Number.isInteger(total);
+  return true;
+}
+function pmClampTotal(v) {
+  const n = Number(v);
+  if (!isFinite(n) || n < 0) return 0;
+  return Math.min(18, Math.round(n * 2) / 2);
+}
+function pmFmt(v) {
+  if (v === 0) return '0';
+  return (v > 0 ? '+' : '\u2212') + Math.abs(v);
+}
+// Rebuild one opponent's base handicap from their prematch settings. scope: 'both' | 'front' | 'back'
+function applyPrematch(oppIdx, scope) {
+  scope = scope || 'both';
+  const p = state.prematch[oppIdx];
+  if (!pmSplitOk(p.total, p.split)) p.split = 'front-more';
+  const full = Handicap.buildPrematch({ sign: p.sign, total: p.total, split: p.split, unit: p.unit, front: p.front, back: p.back });
+  const base = state.hcpBase[oppIdx];
+  for (let h = 0; h < 18; h++) {
+    if (scope === 'both' || (scope === 'front' && h < 9) || (scope === 'back' && h >= 9)) base[h] = full[h];
+  }
+}
+function pmCellHtml(h, v) {
+  const c = v > 0 ? 'hcp-pos' : v < 0 ? 'hcp-neg' : 'hcp-zero';
+  return `<div class="pm-cell"><span class="pm-h">${h + 1}</span>`
+    + `<button class="pm-b" data-testid="prematch-cell-${h}-minus" onclick="pmCell(${h},-1)">\u2212</button>`
+    + `<span class="pm-v ${c}" data-testid="prematch-cell-${h}">${pmFmt(v)}</span>`
+    + `<button class="pm-b" data-testid="prematch-cell-${h}-plus" onclick="pmCell(${h},1)">\uff0b</button></div>`;
+}
+function pmSync(withTotal) {
+  const o = state.oppIdx, p = state.prematch[o];
+  const q = id => document.querySelector('[data-testid="' + id + '"]');
+  q('prematch-sign').value = String(p.sign);
+  if (withTotal) q('prematch-total').value = String(p.total);
+  const split = q('prematch-split');
+  split.value = p.split;
+  Array.from(split.options).forEach(op => { op.disabled = !pmSplitOk(p.total, op.value); });
+  q('prematch-unit').value = String(p.unit);
+  q('prematch-front-dir').value = p.front.dir;
+  q('prematch-back-dir').value = p.back.dir;
+  const base = state.hcpBase[o];
+  document.getElementById('pm-out').innerHTML = base.slice(0, 9).map((v, i) => pmCellHtml(i, v)).join('');
+  document.getElementById('pm-in').innerHTML = base.slice(9).map((v, i) => pmCellHtml(i + 9, v)).join('');
+}
+function renderPrematch() {
+  const nOpp = state.prematch.length;
+  state.oppIdx = Math.max(0, Math.min(nOpp - 1, state.oppIdx || 0));
+  const o = state.oppIdx;
+  document.querySelector('[data-testid="prematch-title"]').textContent = displayName(0) + ' vs ' + displayName(o + 1);
+  document.querySelector('[data-testid="prematch-prev"]').disabled = o <= 0;
+  document.querySelector('[data-testid="prematch-next"]').disabled = o >= nOpp - 1;
+  pmSync(true);
+}
+function pmMove(d) {
+  const nOpp = state.prematch.length;
+  state.oppIdx = Math.max(0, Math.min(nOpp - 1, state.oppIdx + d));
+  commit();
+  renderPrematch();
+}
+function pmSet(key, v) {
+  const o = state.oppIdx, p = state.prematch[o];
+  let scope = 'both';
+  if (key === 'sign') p.sign = Number(v) < 0 ? -1 : 1;
+  else if (key === 'total') p.total = pmClampTotal(v);
+  else if (key === 'split') p.split = v;
+  else if (key === 'unit') p.unit = Number(v) === 0.5 ? 0.5 : 1;
+  else if (key === 'front-dir') { p.front.dir = v; scope = 'front'; }
+  else if (key === 'back-dir') { p.back.dir = v; scope = 'back'; }
+  applyPrematch(o, scope);
+  commit();
+  pmSync(false);
+}
+function pmTotalStep(d) {
+  pmSet('total', state.prematch[state.oppIdx].total + d);
+  document.querySelector('[data-testid="prematch-total"]').value = String(state.prematch[state.oppIdx].total);
+}
+function pmCell(h, d) {
+  const base = state.hcpBase[state.oppIdx];
+  let v = Math.max(-9, Math.min(9, base[h] + d * 0.5));
+  base[h] = v === 0 ? 0 : v;
+  commit();
+  pmSync(false);
+}
+
+// ═══════════════ MATCH ENTRY (自分 vs 相手) ═══════════════
+let matchHalf = 'front';
+function mtStatus(o, half) {
+  const mine = state.scores[0], opp = state.scores[o + 1];
+  const hcp = Handicap.sumHcp(state.hcpBase[o], state.hcpAdd[o]);
+  let w = 0, l = 0;
+  for (let h = half === 'front' ? 0 : 9; h < (half === 'front' ? 9 : 18); h++) {
+    const r = Handicap.holeResult(mine[h], opp[h], hcp[h]);
+    if (r === 'w') w++; else if (r === 'l') l++;
+  }
+  const d = w - l;
+  return d > 0 ? '自分 ' + d + 'UP' : d < 0 ? '自分 ' + (-d) + 'DOWN' : 'ALL SQUARE';
+}
+function mtComplete(half) {
+  const from = half === 'front' ? 0 : 9;
+  return state.scores.every(row => row.slice(from, from + 9).every(v => v !== null));
+}
+function mtHcpHtml(o, h, half) {
+  const base = state.hcpBase[o][h], add = state.hcpAdd[o][h] || 0, t = base + add;
+  const c = t > 0 ? 'hcp-pos' : t < 0 ? 'hcp-neg' : 'hcp-zero';
+  let detail = '';
+  if (half === 'back' && add !== 0) {
+    if (base !== 0) detail += '<small>' + pmFmt(base) + ' (試合前)</small>';
+    detail += '<small>' + pmFmt(add) + ' (追加)</small>';
+  }
+  return `<div class="mt-hcp ${c}" data-testid="match-hcp-${h}">${pmFmt(t)}${detail}</div>`;
+}
+// Entry order on a nine: my 9 holes, then the opponent's 9 holes.
+function mtOrder() {
+  const from = matchHalf === 'front' ? 0 : 9, o = [];
+  for (const who of ['mine', 'opp']) for (let h = from; h < from + 9; h++) o.push({ who, h });
+  return o;
+}
+function mtRow(c) { return state.scores[c.who === 'mine' ? 0 : state.oppIdx + 1]; }
+function mtGet(c) { return mtRow(c)[c.h]; }
+function mtFirstEmpty(after) {
+  const ord = mtOrder(), start = after === undefined ? 0 : after + 1;
+  for (let i = start; i < ord.length; i++) if (mtGet(ord[i]) === null) return ord[i];
+  for (let i = 0; i < Math.min(start, ord.length); i++) if (mtGet(ord[i]) === null) return ord[i];
+  return null;
+}
+let mtCursor = null;
+function mtCellHtml(who, h) {
+  const v = state.scores[who === 'mine' ? 0 : state.oppIdx + 1][h];
+  const active = mtCursor && mtCursor.who === who && mtCursor.h === h;
+  return `<button class="mt-cell${active ? ' mt-cur' : ''}" ${active ? 'data-active="1"' : ''} data-testid="match-${who}-${h}" onclick="mtSelect('${who}',${h})">${v === null ? '–' : v}</button>`;
+}
+function renderMatch(half) {
+  matchHalf = half;
+  document.getElementById(half === 'front' ? 'match-back' : 'match-front').innerHTML = '';
+  state.oppIdx = Math.max(0, Math.min(state.prematch.length - 1, state.oppIdx || 0));
+  mtCursor = mtFirstEmpty();
+  mtDraw();
+}
+function mtDraw() {
+  const half = matchHalf, nOpp = state.prematch.length;
+  const o = state.oppIdx, from = half === 'front' ? 0 : 9;
+  let rows = '';
+  for (let h = from; h < from + 9; h++) {
+    rows += `<div class="mt-row"><div class="mt-h">${h + 1}</div>`
+      + mtHcpHtml(o, h, half) + mtCellHtml('mine', h) + mtCellHtml('opp', h) + '</div>';
+  }
+  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(n => `<button class="mt-key" data-testid="match-key-${n}" onclick="mtKey(${n})">${n}</button>`).join('')
+    + `<button class="mt-key mt-key-sub" data-testid="match-key-clear" onclick="mtClear()">消す</button>`
+    + `<button class="mt-key mt-key-sub" data-testid="match-key-back" onclick="mtPrev()">◀</button>`;
+  const confirmLabel = half === 'front' ? '前半を確定 → 後半のハンデへ' : '後半を確定 → 結果へ';
+  document.getElementById('match-' + half).innerHTML =
+    `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${half === 'front' ? 'FRONT 9 (OUT)' : 'BACK 9 (IN)'}</div>`
+    + `<div class="pm-nav" style="padding:0"><button class="pm-arrow" data-testid="match-prev" onclick="mtMove(-1)" ${o <= 0 ? 'disabled' : ''}>◀</button>`
+    + `<div class="mt-title-wrap" data-testid="match-title"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
+    + `<button class="pm-arrow" data-testid="match-next" onclick="mtMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>▶</button></div></div>`
+    + `<div class="mt-wrap"><div class="mt-row mt-head"><div>H</div><div>ハンデ</div><div>自分</div><div>相手</div></div>${rows}</div>`
+    + `<div class="mt-status" data-testid="match-status">${mtStatus(o, half)}</div>`
+    + `<div class="pad"><button class="btn-main" data-testid="match-confirm" onclick="mtConfirm()" ${mtComplete(half) ? '' : 'disabled'}>${confirmLabel}</button>`
+    + `<button class="mt-back" data-testid="match-back" onclick="mtBack()">← 戻る</button></div>`
+    + `<div class="mt-pad">${keys}</div>`;
+}
+function mtMove(d) {
+  state.oppIdx = Math.max(0, Math.min(state.prematch.length - 1, state.oppIdx + d));
+  commit();
+  mtCursor = mtFirstEmpty();
+  mtDraw();
+}
+function mtSelect(who, h) { mtCursor = { who, h }; mtDraw(); }
+function mtKey(n) {
+  if (!mtCursor) return;
+  mtRow(mtCursor)[mtCursor.h] = n;
+  commit();
+  const i = mtOrder().findIndex(c => c.who === mtCursor.who && c.h === mtCursor.h);
+  mtCursor = mtFirstEmpty(i);
+  mtDraw();
+}
+function mtClear() {
+  if (!mtCursor) return;
+  mtRow(mtCursor)[mtCursor.h] = null;
+  commit();
+  mtDraw();
+}
+function mtPrev() {
+  const ord = mtOrder();
+  const i = mtCursor ? ord.findIndex(c => c.who === mtCursor.who && c.h === mtCursor.h) : ord.length;
+  mtCursor = ord[Math.max(0, i - 1)];
+  mtDraw();
+}
+function mtConfirm() {
+  if (!mtComplete(matchHalf)) return;
+  if (matchHalf === 'front') {
+    state.frontConfirmed = true;
+    if (!state.backConfirmed) {
+      state.addOpts.forEach((a, o) => { a.stackUnit = state.prematch[o].unit; });
+      for (let o = 0; o < state.prematch.length; o++) applyAdd(o);
+    }
+    go('backhcp');
+  }
+  else { state.backConfirmed = true; go('result'); }
+}
+function mtBack() { go(matchHalf === 'front' ? 'prematch' : 'backhcp'); }
+
+// ═══════════════ BACK HANDICAP (前半終了後の追加) ═══════════════
+function bhProposal(o) {
+  const hcp = Handicap.sumHcp(state.hcpBase[o], state.hcpAdd[o]);
+  const fd = Handicap.frontDiff(state.scores[0], state.scores[o + 1], hcp);
+  const opts = state.addOpts[o];
+  const r = Handicap.proposeAdd({ diff: fd.diff, base: state.hcpBase[o].slice(9), unit: state.prematch[o].unit,
+    from: opts.from, stackUnit: opts.stackUnit });
+  return { diff: fd.diff, add: r.add, warnings: r.warnings };
+}
+// Rebuild the back-nine addition (idx 9-17) of one opponent from the front-nine result.
+function applyAdd(oppIdx) {
+  const pr = bhProposal(oppIdx);
+  for (let i = 0; i < 9; i++) state.hcpAdd[oppIdx][9 + i] = pr.add[i];
+  state.addOpts[oppIdx].basedOn = pr.diff;
+  return pr;
+}
+function bhNeedsReview() {
+  return state.backConfirmed && state.prematch.some((_, o) => state.addOpts[o].basedOn !== bhProposal(o).diff);
+}
+function renderBackHcp() {
+  const nOpp = state.prematch.length;
+  state.oppIdx = Math.max(0, Math.min(nOpp - 1, state.oppIdx || 0));
+  const o = state.oppIdx, pr = bhProposal(o), opts = state.addOpts[o];
+  const d = pr.diff;
+  const result = d < 0 ? '前半 ' + (-d) + 'ダウン' : d > 0 ? '前半 ' + d + 'アップ' : '前半 引き分け';
+  let rows = '';
+  for (let h = 9; h < 18; h++) {
+    const base = state.hcpBase[o][h], add = state.hcpAdd[o][h] || 0, t = base + add;
+    const c = t > 0 ? 'hcp-pos' : t < 0 ? 'hcp-neg' : 'hcp-zero';
+    const parts = [];
+    if (base !== 0) parts.push('試合前 ' + pmFmt(base));
+    if (add !== 0) parts.push('追加 ' + pmFmt(add));
+    rows += `<div class="bh-row"><div class="mt-h">${h + 1}</div>`
+      + `<button class="pm-b" data-testid="backhcp-cell-${h}-minus" onclick="bhCell(${h},-1)">\u2212</button>`
+      + `<div class="bh-val ${c}" data-testid="backhcp-cell-${h}">${pmFmt(t)}${parts.length ? '<small>' + parts.join(' / ') + '</small>' : ''}</div>`
+      + `<button class="pm-b" data-testid="backhcp-cell-${h}-plus" onclick="bhCell(${h},1)">\uff0b</button></div>`;
+  }
+  const fillUnit = state.prematch[o].unit;
+  document.getElementById('backhcp-root').innerHTML =
+    `<div class="hcp-page-header" style="padding-bottom:10px"><div class="hcp-page-title">後半のハンデ</div></div>`
+    + `<div class="pm-nav"><button class="pm-arrow" data-testid="backhcp-prev" onclick="bhMove(-1)" ${o <= 0 ? 'disabled' : ''}>\u25c0</button>`
+    + `<div class="mt-title-wrap"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
+    + `<button class="pm-arrow" data-testid="backhcp-next" onclick="bhMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>\u25b6</button></div>`
+    + `<div class="bh-result" data-testid="backhcp-result">${result}</div>`
+    + (bhNeedsReview() ? `<div class="bh-note" data-testid="backhcp-review">前半の結果が変わりました。後半ハンデを見直しますか？`
+        + `<button class="btn-main" data-testid="backhcp-review-apply" onclick="bhReview()">案を作り直す</button></div>` : '')
+    + (pr.warnings.includes('cancelled') ? `<div class="bh-note bh-warn" data-testid="backhcp-warn">追加分を置けるホールがありません。相手側のハンデを打ち消す形になっています。必要なら手で直してください。</div>` : '')
+    + `<div class="bh-hint">空いているホールに、${fillUnit}打ずつ置きます（試合前と同じ刻み）。</div>`
+    + `<div class="pad"><div class="pm-row"><div class="pm-lab">置き方</div>`
+    + `<select data-testid="backhcp-from" onchange="bhOpt('from',this.value)"><option value="tail" ${opts.from === 'tail' ? 'selected' : ''}>尻から</option><option value="head" ${opts.from === 'head' ? 'selected' : ''}>頭から</option></select></div>`
+    + `<div class="pm-row"><div class="pm-lab">重ねる刻み</div>`
+    + `<select data-testid="backhcp-stack-unit" onchange="bhOpt('stackUnit',this.value)"><option value="1" ${opts.stackUnit === 1 ? 'selected' : ''}>1打ずつ</option><option value="0.5" ${opts.stackUnit === 0.5 ? 'selected' : ''}>0.5打ずつ</option></select></div></div>`
+    + `<div class="mt-wrap">${rows}</div>`
+    + `<div class="pad"><button class="btn-main" data-testid="backhcp-confirm" onclick="bhConfirm()">後半の入力へ →</button>`
+    + `<button class="mt-back" data-testid="backhcp-back" onclick="go('front')">\u2190 前半に戻る</button></div>`;
+}
+function bhMove(d) {
+  state.oppIdx = Math.max(0, Math.min(state.prematch.length - 1, state.oppIdx + d));
+  commit();
+  renderBackHcp();
+}
+function bhOpt(key, v) {
+  const opts = state.addOpts[state.oppIdx];
+  opts[key] = key === 'stackUnit' ? (Number(v) === 0.5 ? 0.5 : 1) : (v === 'head' ? 'head' : 'tail');
+  applyAdd(state.oppIdx);
+  commit();
+  renderBackHcp();
+}
+function bhCell(h, d) {
+  const add = state.hcpAdd[state.oppIdx];
+  const v = Math.max(-9, Math.min(9, (add[h] || 0) + d * 0.5));
+  add[h] = v === 0 ? 0 : v;
+  commit();
+  renderBackHcp();
+}
+function bhReview() {
+  for (let o = 0; o < state.prematch.length; o++) applyAdd(o);
+  commit();
+  renderBackHcp();
+}
+function bhConfirm() {
+  state.backConfirmed = true;
+  go('back');
+}
 
 // ═══════════════ SETUP ═══════════════
-function initSetup() {
-  players = [{ name: '自分' }, { name: 'プレイヤー2' }];
-  pars = [...BASE_PARS];
-  renderPlayers();
-}
 function renderPlayers() {
-  document.getElementById('player-list').innerHTML = players.map((p, i) => `
+  const ps = state.players;
+  document.getElementById('player-list').innerHTML = ps.map((p, i) => `
     <div class="player-row">
       <div class="p-dot" style="background:${PC[i]}22;color:${PC[i]}">${i+1}</div>
-      <input type="text" value="${p.name}" placeholder="名前" oninput="players[${i}].name=this.value;refreshTabName(${i})">
-      ${players.length > 2 && i > 0
+      <input type="text" value="${esc(p.name)}" placeholder="名前" oninput="setName(${i},this.value)">
+      ${ps.length > 2 && i > 0
         ? `<button class="del-btn" onclick="removePlayer(${i})">✕</button>` : ''}
     </div>`).join('');
-  document.getElementById('add-btn').style.display = players.length >= 8 ? 'none' : '';
+  document.getElementById('add-btn').style.display = ps.length >= 8 ? 'none' : '';
+}
+function setName(i, v) { state.players[i].name = v; commit(); }
+
+// Changing the player count rebuilds per-opponent data; ask first when something would be lost.
+function confirmLoss() {
+  return !Store.hasInput(state) || confirm('人数を変えると、ハンデとスコアの入力が消えます。続けますか？');
 }
 function addPlayer() {
-  if (players.length >= 8) return;
-  players.push({ name: `プレイヤー${players.length + 1}` });
-  renderPlayers();
+  if (state.players.length >= 8 || !confirmLoss()) return;
+  state = Store.resize(state, state.players.length + 1);
+  commit(); renderPlayers();
 }
-function removePlayer(i) { players.splice(i, 1); renderPlayers(); }
-
-// ═══════════════ PAR INPUT ═══════════════
-function goToPar() {
-  // Initialize pars to default if first time, else keep existing
-  if (!pars || pars.length !== 18) pars = [...BASE_PARS];
-  renderParPage();
-  showPage('page-par');
-}
-
-function renderParPage() {
-  ['out','in'].forEach((sec, si) => {
-    const start = si * 9;
-    document.getElementById(`par-grid-${sec}`).innerHTML =
-      Array.from({ length: 9 }, (_, i) => {
-        const h = start + i;
-        return `<div class="par-cell">
-          <div class="par-cell-label">${h + 1}</div>
-          <div class="par-stepper">
-            <button class="par-up" onclick="chgPar(${h},1)">＋</button>
-            <div class="par-val" id="pv-${h}">${pars[h]}</div>
-            <button class="par-dn" onclick="chgPar(${h},-1)">−</button>
-          </div>
-        </div>`;
-      }).join('');
-  });
-  updateParTotals();
-}
-
-function chgPar(h, delta) {
-  pars[h] = Math.min(6, Math.max(3, pars[h] + delta));
-  document.getElementById(`pv-${h}`).textContent = pars[h];
-  updateParTotals();
-}
-
-function applyParPreset(preset) {
-  pars = [...preset];
-  renderParPage();
-}
-
-function updateParTotals() {
-  const outP = pars.slice(0, 9).reduce((a, b) => a + b, 0);
-  const inP  = pars.slice(9).reduce((a, b) => a + b, 0);
-  document.getElementById('par-out-total').textContent = outP;
-  document.getElementById('par-in-total').textContent = inP;
-  document.getElementById('par-total').textContent = outP + inP;
-}
-
-// ═══════════════ HANDICAP ═══════════════
-function goToHcp() {
-  totalHoles = 18; holeOffset = 0;
-  // pars already set by PAR input page; fall back to default if somehow empty
-  if (!pars || pars.length !== 18) pars = [...BASE_PARS];
-  const nOpp = players.length - 1;
-  hcpPerHole = Array.from({ length: nOpp }, () => new Array(18).fill(0));
-  renderHcpPage('hcp-blocks');
-  showPage('page-hcp');
-}
-
-function renderHcpPage(containerId) {
-  const nOpp = players.length - 1;
-  let html = '';
-
-  // Result page note
-  const noteEl = document.getElementById('res-hcp-note');
-  if (containerId === 'res-hcp-blocks' && noteEl) {
-    noteEl.innerHTML = `<b style="color:var(--green)">プラス（＋）</b>：${players[0].name} がハンデをもらう　／　<b style="color:var(--red)">マイナス（−）</b>：${players[0].name} がハンデを与える`;
-  }
-
-  // Split opponents into groups of 4 (P2-5, P6-8)
-  for (let gStart = 0; gStart < nOpp; gStart += 4) {
-    const gEnd = Math.min(gStart + 4, nOpp); // exclusive
-    const groupOpps = Array.from({ length: gEnd - gStart }, (_, i) => gStart + i); // [0,1,2,3] etc
-
-    if (gStart > 0) html += `<div class="hcp-group-label">▼ プレイヤー ${gStart + 2}〜${gEnd + 1}</div>`;
-
-    html += `<div class="hcp-table-wrap"><table class="hcp-table"><thead><tr>
-      <th class="th-hole">H</th>`;
-    groupOpps.forEach(oi => {
-      const color = PC[oi + 1];
-      html += `<th class="th-player" style="color:${color}">${players[oi+1].name}<span style="font-size:.58rem;color:var(--muted);font-weight:400;display:block">のハンデ</span></th>`;
-    });
-    html += `</tr></thead><tbody>`;
-
-    for (let h = 0; h < 18; h++) {
-      const isSep = h === 9;
-      html += `<tr${isSep ? ' class="tr-out-sep"' : ''}>`;
-      const holeLabel = h === 0 ? `<span style="font-size:.6rem;color:var(--gold);display:block;line-height:1">OUT</span>${h+1}` :
-                        h === 9 ? `<span style="font-size:.6rem;color:var(--blue);display:block;line-height:1">IN</span>${h+1}` :
-                        `${h+1}`;
-      html += `<td class="td-hole">${holeLabel}</td>`;
-      groupOpps.forEach(oi => {
-        html += `<td>${hcpCellHTML(oi, h, containerId)}</td>`;
-      });
-      html += `</tr>`;
-    }
-    html += `</tbody></table></div>`;
-  }
-
-  document.getElementById(containerId).innerHTML = html;
-}
-
-function hcpCellHTML(oi, h, pfx) {
-  const v = hcpPerHole[oi][h];
-  const cls = v > 0 ? 'color:var(--green)' : v < 0 ? 'color:var(--red)' : 'color:var(--muted)';
-  return `<div class="hcp-stepper">
-    <div class="hcp-sb"><button onclick="chgHcp(${oi},${h},-0.5,'${pfx}')">−</button></div>
-    <div class="hcp-sv" style="${cls}" id="${pfx}-hv-${oi}-${h}">${formatHcp(v)}</div>
-    <div class="hcp-sb"><button onclick="chgHcp(${oi},${h},0.5,'${pfx}')">＋</button></div>
-  </div>`;
-}
-
-function formatHcp(v) {
-  if (v === 0) return '0';
-  const sign = v > 0 ? '+' : '−';
-  const abs = Math.abs(v);
-  return sign + (Number.isInteger(abs) ? abs : abs.toFixed(1));
-}
-
-function chgHcp(oi, h, delta, pfx) {
-  hcpPerHole[oi][h] = Math.round((hcpPerHole[oi][h] + delta) * 2) / 2;
-  const v = hcpPerHole[oi][h];
-  const col = v > 0 ? 'color:var(--green)' : v < 0 ? 'color:var(--red)' : 'color:var(--muted)';
-  ['hcp-blocks', 'res-hcp-blocks'].forEach(id => {
-    const el = document.getElementById(`${id}-hv-${oi}-${h}`);
-    if (el) {
-      el.textContent = formatHcp(v);
-      el.style.cssText = col;
-    }
-  });
-  const hcpLbl = document.getElementById(`hl-${curPlayer}-${h}`);
-  if (hcpLbl) refreshHcpLabel(curPlayer, h);
-}
-
-// ═══════════════ SCORE ENTRY ═══════════════
-function goToScore() {
-  scores = players.map(() => new Array(totalHoles).fill(null));
-  curPlayer = 0;
-  renderScoreEntry();
-  showPage('page-score');
-}
-
-function renderScoreEntry() {
-  const p = players[curPlayer];
-  const color = PC[curPlayer];
-
-  // Header
-  document.getElementById('se-player-name').textContent = p.name;
-  document.getElementById('se-player-name').style.color = color;
-  const sub = curPlayer === 0 ? 'P1（基準プレイヤー）' : `vs ${players[0].name}`;
-  document.getElementById('se-player-sub').textContent = sub;
-
-  // Tabs
-  document.getElementById('player-tabs').innerHTML = players.map((pl, i) => `
-    <div class="player-tab ${i === curPlayer ? 'active' : ''}"
-      style="${i === curPlayer ? `color:${PC[i]};border-bottom-color:${PC[i]}` : ''}"
-      onclick="switchPlayer(${i})">${pl.name}</div>`).join('');
-
-  // Prev/Next buttons
-  document.getElementById('btn-prev-p').style.visibility = curPlayer === 0 ? 'hidden' : '';
-  const isLast = curPlayer === players.length - 1;
-  document.getElementById('btn-next-p').textContent = isLast ? '結果を見る 🏁' : `次: ${players[curPlayer + 1].name} →`;
-
-  // Hole list
-  renderHoleList();
-}
-
-function renderHoleList() {
-  const isP1 = curPlayer === 0;
-  const outN = totalHoles === 18 ? 9 : totalHoles;
-  const inN  = totalHoles === 18 ? 9 : 0;
-
-  let html = '';
-
-  function holeRowHTML(h) {
-    const holeNum = h + holeOffset + 1;
-    const par = pars[h];
-    const val = scores[curPlayer][h] !== null ? scores[curPlayer][h] : par;
-    const hv = !isP1 ? hcpPerHole[curPlayer - 1][h] : 0;
-    const hcpStr = hv !== 0 ? formatHcp(hv) : '';
-    const hcpColor = hv > 0 ? 'var(--green)' : 'var(--red)';
-    return `<div class="hole-row">
-      <div class="hole-info">
-        <div class="hole-num-label">${holeNum}</div>
-        <div class="hole-par-label">PAR ${par}</div>
-        <div class="hole-hcp-label" id="hl-${curPlayer}-${h}" style="color:${hcpColor}">${hcpStr}</div>
-      </div>
-      <div class="score-stepper">
-        <button class="step-btn" onclick="chgScore(${h},-1)">−</button>
-        <div class="step-val ${stepValClass(val, par)}" id="sv-${h}">${val}</div>
-        <button class="step-btn" onclick="chgScore(${h},1)">＋</button>
-      </div>
-      <div class="score-badge">
-        <span class="sbadge ${sbClass(val, par)}" id="sb-${h}">${sbLabel(val, par)}</span>
-      </div>
-    </div>`;
-  }
-
-  // OUT section
-  if (totalHoles === 18) html += `<div class="hole-section-label">OUT</div>`;
-  else if (holeOffset === 0) html += `<div class="hole-section-label">OUT</div>`;
-  else html += `<div class="hole-section-label">IN</div>`;
-
-  for (let h = 0; h < outN; h++) html += holeRowHTML(h);
-
-  const outTotal = scores[curPlayer].slice(0, outN).reduce((a, v, i) => a + (v ?? pars[i]), 0);
-  html += `<div class="subtotal-row">
-    <div class="subtotal-label">OUT 小計</div>
-    <div class="subtotal-val" id="out-sub">${outTotal}</div>
-  </div>`;
-
-  if (inN > 0) {
-    html += `<div class="hole-section-label" style="margin-top:8px">IN</div>`;
-    for (let h = 9; h < 18; h++) html += holeRowHTML(h);
-    const inTotal = scores[curPlayer].slice(9).reduce((a, v, i) => a + (v ?? pars[i + 9]), 0);
-    html += `<div class="subtotal-row">
-      <div class="subtotal-label">IN 小計</div>
-      <div class="subtotal-val" id="in-sub">${inTotal}</div>
-    </div>`;
-  }
-
-  document.getElementById('hole-list').innerHTML = html;
-  updateTotal();
-}
-
-function refreshHcpLabel(pi, h) {
-  const el = document.getElementById(`hl-${pi}-${h}`);
-  if (!el || pi === 0) return;
-  const hv = hcpPerHole[pi - 1][h];
-  el.textContent = hv !== 0 ? formatHcp(hv) : '';
-  el.style.color = hv > 0 ? 'var(--green)' : 'var(--red)';
-}
-
-function chgScore(h, delta) {
-  const par = pars[h];
-  const cur = scores[curPlayer][h] !== null ? scores[curPlayer][h] : par;
-  scores[curPlayer][h] = Math.max(1, cur + delta);
-  const val = scores[curPlayer][h];
-  document.getElementById(`sv-${h}`).textContent = val;
-  document.getElementById(`sv-${h}`).className = 'step-val ' + stepValClass(val, par);
-  document.getElementById(`sb-${h}`).textContent = sbLabel(val, par);
-  document.getElementById(`sb-${h}`).className = 'sbadge ' + sbClass(val, par);
-  updateTotal();
-}
-
-function updateTotal() {
-  const outN = totalHoles === 18 ? 9 : totalHoles;
-  const inN  = totalHoles === 18 ? 9 : 0;
-  const outTotal = scores[curPlayer].slice(0, outN).reduce((a, v, i) => a + (v ?? pars[i]), 0);
-  const inTotal  = inN > 0 ? scores[curPlayer].slice(9).reduce((a, v, i) => a + (v ?? pars[i + 9]), 0) : 0;
-  const total = outTotal + inTotal;
-  document.getElementById('se-total').textContent = total;
-  const outEl = document.getElementById('out-sub');
-  if (outEl) outEl.textContent = outTotal;
-  const inEl = document.getElementById('in-sub');
-  if (inEl) inEl.textContent = inTotal;
-}
-
-function switchPlayer(i) {
-  // Save filled-in scores for current player before switching
-  curPlayer = i;
-  renderScoreEntry();
-}
-
-function prevPlayer() {
-  if (curPlayer > 0) { curPlayer--; renderScoreEntry(); }
-}
-
-function nextPlayer() {
-  if (curPlayer < players.length - 1) {
-    curPlayer++;
-    renderScoreEntry();
-  } else {
-    buildResult();
-    showPageKeepScore('page-result');
-  }
-}
-
-function refreshTabName(i) {
-  const tabs = document.querySelectorAll('.player-tab');
-  if (tabs[i]) tabs[i].textContent = players[i].name;
-}
-
-// ═══════════════ SCORE HELPERS ═══════════════
-function stepValClass(s, par) {
-  const d = s - par;
-  if (d <= -1) return 'style="color:var(--green)"';
-  if (d === 0) return '';
-  if (d >= 2)  return 'style="color:var(--red)"';
-  return 'style="color:#e98080"';
-}
-function sbLabel(s, par) {
-  const d = s - par;
-  if (d <= -2) return 'EAGLE';
-  if (d === -1) return 'BIRDIE';
-  if (d === 0)  return 'PAR';
-  if (d === 1)  return 'BOGEY';
-  if (d === 2)  return 'DBL';
-  return `+${d}`;
-}
-function sbClass(s, par) {
-  const d = s - par;
-  if (d <= -2) return 'sb-eagle';
-  if (d === -1) return 'sb-birdie';
-  if (d === 0)  return 'sb-par';
-  if (d === 1)  return 'sb-bogey';
-  if (d === 2)  return 'sb-double';
-  return 'sb-over';
-}
-function tdClass(s, par) {
-  const d = s - par;
-  if (d <= -2) return 'td-eagle';
-  if (d === -1) return 'td-birdie';
-  if (d === 0)  return '';
-  if (d === 1)  return 'td-bogey';
-  return 'td-double';
+function removePlayer(i) {
+  if (state.players.length <= 2 || !confirmLoss()) return;
+  state.players.splice(i, 1);
+  state = Store.resize(state, state.players.length);
+  commit(); renderPlayers();
 }
 
 // ═══════════════ EFFECTIVE SCORE ═══════════════
-// hcpPerHole[oi][h] convention (NEW):
-//   + = P1 receives strokes (P1 is weaker) → subtract from P1's raw score
-//   - = opponent receives strokes (P1 is stronger) → subtract from opponent's raw score
-function effectiveScore(pi, oi, h) {
-  const raw = scores[pi][h] !== null ? scores[pi][h] : pars[h];
-  const hcp = hcpPerHole[oi][h];
-  if (pi === 0) {
-    // P1 gets strokes when hcp > 0
-    return raw - Math.max(0, hcp);
-  } else {
-    // Opponent gets strokes when hcp < 0 (i.e. |hcp| strokes to opp)
-    return raw - Math.max(0, -hcp);
-  }
-}
+// Total handicap per opponent (pre-match + back-nine addition). + = P1 receives, - = the opponent receives.
+function totalHcp(oi) { return Handicap.sumHcp(state.hcpBase[oi], state.hcpAdd[oi]); }
+// Result of one hole from my side ('w' | 'l' | 'd'), or null when a score is missing.
+function holeOutcome(oi, h) { return Handicap.holeResult(state.scores[0][h], state.scores[oi + 1][h], totalHcp(oi)[h]); }
+function pName(i) { return esc(displayName(i)); }
 
 // ═══════════════ RESULT ═══════════════
 function buildResult() {
-  const totalPar = pars.reduce((a, b) => a + b, 0);
+  const scores = state.scores;
+  const players = state.players.map((_, i) => ({ name: pName(i) }));
   const data = players.map((p, i) => {
-    const g = scores[i].reduce((a, v, h) => a + (v ?? pars[h]), 0);
-    return { ...p, gross: g, diff: g - totalPar, idx: i };
+    const g = scores[i].reduce((a, v) => a + (v ?? 0), 0);
+    return { ...p, gross: g, idx: i };
   }).sort((a, b) => a.gross - b.gross);
 
   document.getElementById('res-sub').textContent =
-    `${totalHoles}ホール ／ PAR ${totalPar} ／ ${players.length}名`;
+    `18ホール ／ ${players.length}名`;
 
   const medals = ['🥇','🥈','🥉'];
   const rcls = ['r1','r2','r3','r4'];
@@ -735,13 +935,10 @@ function buildResult() {
       <div class="rank-n ${rcls[Math.min(r,3)]}">${medals[r] || r+1}</div>
       <div class="rank-info">
         <div class="rank-name" style="color:${PC[p.idx]}">${p.name}</div>
-        <div class="rank-det">グロス: ${p.gross}（${p.diff >= 0 ? '+'+p.diff : p.diff}）</div>
+        <div class="rank-det">グロス: ${p.gross}</div>
       </div>
       <div class="rank-score">${p.gross}<small>gross</small></div>
     </div>`).join('');
-
-  // Handicap section
-  renderHcpPage('res-hcp-blocks');
 
   // Match play
   const numOpp = players.length - 1;
@@ -753,9 +950,8 @@ function buildResult() {
     function rangeWLD(from, to) {
       let w = 0, l = 0, d = 0;
       for (let h = from; h <= to; h++) {
-        const ep1 = effectiveScore(0, oi, h);
-        const eopp = effectiveScore(oi + 1, oi, h);
-        if (ep1 < eopp) w++; else if (ep1 > eopp) l++; else d++;
+        const r = holeOutcome(oi, h);
+        if (r === 'w') w++; else if (r === 'l') l++; else if (r === 'd') d++;
       }
       return { w, l, d };
     }
@@ -779,20 +975,11 @@ function buildResult() {
       return `<div class="match-result-tag mrt-draw">DRAW</div>`;
     }
 
-    let sections;
-    if (totalHoles === 18) {
-      sections = [
-        { title: 'OUT', from: 0, to: 8 },
-        { title: 'IN',  from: 9, to: 17 },
-        { title: 'TOTAL', from: 0, to: 17 },
-      ];
-    } else {
-      const lbl = holeOffset === 0 ? 'OUT' : 'IN';
-      sections = [
-        { title: lbl, from: 0, to: totalHoles - 1 },
-        { title: 'TOTAL', from: 0, to: totalHoles - 1 },
-      ];
-    }
+    const sections = [
+      { title: 'OUT', from: 0, to: 8 },
+      { title: 'IN',  from: 9, to: 17 },
+      { title: 'TOTAL', from: 0, to: 17 },
+    ];
 
     matchHTML += `<div class="match-vs-block">
       <div class="match-vs-name">
@@ -822,33 +1009,29 @@ function buildResult() {
   // Pre-compute hole-by-hole win/loss for each opponent vs P1
   // holeResult[oi][h] = 'p1win' | 'oppwin' | 'draw'
   const numOpp2 = players.length - 1;
-  const holeResult = Array.from({ length: numOpp2 }, (_, oi) =>
-    Array.from({ length: totalHoles }, (_, h) => {
-      const ep1 = effectiveScore(0, oi, h);
-      const eopp = effectiveScore(oi + 1, oi, h);
-      return ep1 < eopp ? 'p1win' : ep1 > eopp ? 'oppwin' : 'draw';
-    })
+  const holeRes = Array.from({ length: numOpp2 }, (_, oi) =>
+    Array.from({ length: 18 }, (_, h) => ({ w: 'p1win', l: 'oppwin', d: 'draw' })[holeOutcome(oi, h)] || 'draw')
   );
 
-  let t = '<thead><tr><th>HOLE</th><th>PAR</th>';
+  let t = '<thead><tr><th>HOLE</th>';
   players.forEach((p, i) => t += `<th style="color:${PC[i]}">${p.name}</th>`);
   t += '</tr></thead><tbody>';
 
-  for (let h = 0; h < totalHoles; h++) {
+  for (let h = 0; h < 18; h++) {
     const isSep = h === 9;
     t += `<tr${isSep ? ' class="tr-sep"' : ''}>`;
-    t += `<td class="td-h">${h + 1}</td><td class="td-p">${pars[h]}</td>`;
+    t += `<td class="td-h">${h + 1}</td>`;
 
     players.forEach((_, i) => {
-      const s = scores[i][h] ?? pars[h];
+      const s = scores[i][h] ?? '\u2013';
       // HCP tag for opponent columns
       let hcpTag = '';
       if (i > 0) {
-        const hv = hcpPerHole[i - 1][h];
+        const hv = totalHcp(i - 1)[h];
         if (hv !== 0) {
           // + = P1 receives (green), - = opp receives (red)
           const hcpColor = hv > 0 ? 'color:var(--green)' : 'color:var(--red)';
-          hcpTag = `<span style="font-size:.58rem;${hcpColor};display:block;line-height:1">(${formatHcp(hv)})</span>`;
+          hcpTag = `<span style="font-size:.58rem;${hcpColor};display:block;line-height:1">(${pmFmt(hv)})</span>`;
         }
       }
       // Color logic:
@@ -859,7 +1042,7 @@ function buildResult() {
         cellStyle = ' style="color:var(--text)"';
       } else {
         const oi = i - 1;
-        const r = holeResult[oi][h];
+        const r = holeRes[oi][h];
         if (r === 'p1win')   cellStyle = ' style="color:var(--green);font-weight:700"';
         else if (r === 'oppwin') cellStyle = ' style="color:var(--red);font-weight:700"';
         else                 cellStyle = ' style="color:var(--text)"';
@@ -870,67 +1053,72 @@ function buildResult() {
   }
 
   // OUT/IN subtotals
-  t += `<tr style="background:var(--surface)"><td class="td-h" colspan="2" style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.8rem">OUT</td>`;
+  t += `<tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.8rem">OUT</td>`;
   players.forEach((_, i) => {
-    const s = scores[i].slice(0,9).reduce((a,v,h)=>a+(v??pars[h]),0);
+    const s = scores[i].slice(0,9).reduce((a,v,h)=>a+(v??0),0);
     t += `<td class="td-gross">${s}</td>`;
   });
-  t += `</tr><tr style="background:var(--surface)"><td class="td-h" colspan="2" style="color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:.8rem">IN</td>`;
+  t += `</tr><tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:.8rem">IN</td>`;
   players.forEach((_, i) => {
-    const s = scores[i].slice(9).reduce((a,v,h)=>a+(v??pars[h+9]),0);
+    const s = scores[i].slice(9).reduce((a,v,h)=>a+(v??0),0);
     t += `<td class="td-gross">${s}</td>`;
   });
   t += '</tr>';
-  t += `<tr class="tr-sep"><td colspan="2" style="color:var(--muted);font-size:.68rem;letter-spacing:.1em">GROSS</td>`;
+  t += `<tr class="tr-sep"><td colspan="1" style="color:var(--muted);font-size:.68rem;letter-spacing:.1em">GROSS</td>`;
   players.forEach((_, i) => {
-    const g = scores[i].reduce((a, v, h) => a + (v ?? pars[h]), 0);
+    const g = scores[i].reduce((a, v, h) => a + (v ?? 0), 0);
     t += `<td class="td-gross">${g}</td>`;
   });
   t += '</tr></tbody>';
   document.getElementById('sc-table').innerHTML = t;
 }
 
-function goBackToScore() {
-  // Restore score page from hidden state and show it
-  const scorePage = document.getElementById('page-score');
-  scorePage.style.display = '';
-  showPage('page-score');
-  renderScoreEntry();
-}
 
-function recalcFromResult() {
-  buildResult();
-  window.scrollTo(0, 0);
-}
-
-function restart() { initSetup(); showPage('page-setup'); }
-
-function showPageKeepScore(id) {
-  // Hide all pages except score page (keep it in DOM but hidden)
-  document.querySelectorAll('.page').forEach(p => {
-    if (p.id === 'page-score') {
-      p.classList.remove('active');
-      p.style.display = 'none';
-    } else {
-      p.classList.remove('active');
-      p.style.display = '';
-    }
-  });
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
+function restart() {
+  if (!confirm('今回の入力をすべて消して、新しく始めます。よろしいですか？')) return;
+  state = Store.newState();
+  Store.clear(ls);
+  showStep('setup');
 }
 
 function showPage(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
   document.querySelectorAll('.page').forEach(p => {
     p.classList.remove('active');
     p.style.display = '';
   });
-  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
   window.scrollTo(0, 0);
 }
 
-initSetup();
+function boot() {
+  const saved = Store.load(ls);
+  renderPlayers();
+  if (!saved) return;
+  const dlg = document.getElementById('resume-dialog');
+  dlg.style.display = 'flex';
+  document.querySelector('[data-testid="resume-continue"]').onclick = () => {
+    dlg.style.display = 'none';
+    state = saved;
+    showStep(state.step);
+  };
+  document.querySelector('[data-testid="resume-new"]').onclick = () => {
+    dlg.style.display = 'none';
+    Store.clear(ls);
+    state = Store.newState();
+    renderPlayers();
+    showPage('page-setup');
+  };
+}
+boot();
 </script>
-
-
-</body></html>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>
