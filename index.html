@@ -832,8 +832,8 @@ function mtBack() { go(state.meView ? 'hub' : matchHalf === 'front' ? 'prematch'
 
 // ═══════════════ BACK HANDICAP (前半終了後の追加) ═══════════════
 function bhProposal(o) {
-  const hcp = Handicap.sumHcp(state.hcpBase[o], state.hcpAdd[o]);
-  const fd = Handicap.frontDiff(state.scores[0], state.scores[o + 1], hcp);
+  // The front nine is judged scratch (no handicap) to decide the back-nine addition.
+  const fd = Handicap.frontDiff(state.scores[0], state.scores[o + 1], new Array(18).fill(0));
   const opts = state.addOpts[o];
   const r = Handicap.proposeAdd({ diff: fd.diff, base: state.hcpBase[o].slice(9), unit: state.prematch[o].unit,
     from: opts.from, stackUnit: opts.stackUnit });
@@ -873,7 +873,7 @@ function renderBackHcp() {
     + `<div class="pm-nav"><button class="pm-arrow" data-testid="backhcp-prev" onclick="bhMove(-1)" ${o <= 0 ? 'disabled' : ''}>\u25c0</button>`
     + `<div class="mt-title-wrap"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
     + `<button class="pm-arrow" data-testid="backhcp-next" onclick="bhMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>\u25b6</button></div>`
-    + `<div class="bh-result" data-testid="backhcp-result">${result}</div>`
+    + `<div class="bh-result" data-testid="backhcp-result">${result}<small style="display:block;font-size:12px;font-weight:400;color:var(--muted)">前半はハンデなし（スクラッチ）で判定</small></div>`
     + (bhNeedsReview(o) ? `<div class="bh-note" data-testid="backhcp-review">前半の結果が変わりました。後半ハンデを見直しますか？`
         + `<button class="btn-main" data-testid="backhcp-review-apply" onclick="bhReview()">案を作り直す</button></div>` : '')
     + (pr.warnings.includes('cancelled') ? `<div class="bh-note bh-warn" data-testid="backhcp-warn">追加分を置けるホールがありません。相手側のハンデを打ち消す形になっています。必要なら手で直してください。</div>` : '')
