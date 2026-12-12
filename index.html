@@ -258,11 +258,10 @@ tr:last-child td{border-bottom:none;}
   font-family:'Bebas Neue',sans-serif;font-size:1.9rem;cursor:pointer;}
 .mt-key:active{background:var(--border);}
 .mt-key-sub{font-family:'Noto Sans JP',sans-serif;font-size:1.1rem;color:var(--muted);}
-#topbar{display:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 8px;border-bottom:1px solid var(--border);}
-#topbar button{width:100%;height:44px;border-radius:10px;border:1px solid var(--lime);background:var(--card);color:var(--lime);font-size:1.05rem;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
-.hub-tabs{display:flex;gap:4px;padding:0 8px 12px;}
-.hub-tab{flex:1;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.78rem;padding:0 2px;white-space:nowrap;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
-.hub-tab.on{border-color:var(--lime);color:var(--lime);background:var(--card2);font-weight:700;}
+#topbar{display:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 4px;gap:3px;border-bottom:1px solid var(--border);}
+.nav-b{flex:1;min-width:0;height:44px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.72rem;padding:0 1px;white-space:nowrap;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.nav-b.on{border-color:var(--lime);color:var(--lime);background:var(--card2);font-weight:700;}
+.nav-hub{flex:.85;color:var(--lime);}
 .hub-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .hub-p{min-height:78px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Noto Sans JP',sans-serif;}
@@ -274,7 +273,7 @@ tr:last-child td{border-bottom:none;}
 </head>
 <body>
 <div class="wrap">
-<div id="topbar"><button data-testid="to-hub" onclick="go('hub')">☰ プレイヤー一覧へ</button></div>
+<div id="topbar"></div>
 
 <!-- ══ SETUP ══ -->
 <div id="page-setup" class="page active">
@@ -353,8 +352,8 @@ tr:last-child td{border-bottom:none;}
   </div>
   <div class="sec-label">ホール別（＋−で0.5ずつ手直し）</div>
   <div class="pm-grid">
-    <div><div class="pm-colhead">OUT</div><div id="pm-out"></div></div>
-    <div><div class="pm-colhead">IN</div><div id="pm-in"></div></div>
+    <div><div class="pm-colhead">1〜9H</div><div id="pm-out"></div></div>
+    <div><div class="pm-colhead">10〜18H</div><div id="pm-in"></div></div>
   </div>
   <div class="pad">
     <button class="btn-main" data-testid="prematch-done" onclick="go('front')">次へ：前半の入力 →</button>
@@ -526,8 +525,8 @@ tr:last-child td{border-bottom:none;}
       hcpAdd: [zeros(18)],
       addOpts: [{ from: 'tail', stackUnit: 1 }],
       scores: [new Array(18).fill(null), new Array(18).fill(null)],
-      frontConfirmed: false,
-      backConfirmed: false,
+      frontConfirmed: [false],
+      backConfirmed: [false],
     };
   }
 
@@ -540,7 +539,13 @@ tr:last-child td{border-bottom:none;}
       const raw = storage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const obj = JSON.parse(raw);
-      return obj && obj.version === STATE_VERSION ? obj : null;
+      if (!obj || obj.version !== STATE_VERSION) return null;
+      // older saves kept one flag for everybody; now there is one per opponent
+      const nOpp = Array.isArray(obj.prematch) ? obj.prematch.length : 1;
+      for (const k of ['frontConfirmed', 'backConfirmed']) {
+        if (!Array.isArray(obj[k])) obj[k] = new Array(nOpp).fill(!!obj[k]);
+      }
+      return obj;
     } catch (e) { return null; }
   }
 
@@ -562,8 +567,8 @@ tr:last-child td{border-bottom:none;}
       hcpAdd: Array.from({ length: nOpp }, () => zeros(18)),
       addOpts: Array.from({ length: nOpp }, () => Object.assign({}, fresh.addOpts[0])),
       scores: Array.from({ length: n }, () => new Array(18).fill(null)),
-      frontConfirmed: false,
-      backConfirmed: false,
+      frontConfirmed: new Array(nOpp).fill(false),
+      backConfirmed: new Array(nOpp).fill(false),
     });
   }
 
@@ -573,7 +578,7 @@ tr:last-child td{border-bottom:none;}
     return state.scores.some(r => r.some(v => v !== null))
       || state.prematch.some(p => p.total > 0)
       || nonZero(state.hcpBase) || nonZero(state.hcpAdd)
-      || state.frontConfirmed || state.backConfirmed;
+      || [].concat(state.frontConfirmed, state.backConfirmed).some(Boolean);
   }
 
   return { STORAGE_KEY, STATE_VERSION, newState, save, load, clear, resize, hasInput };
@@ -711,9 +716,10 @@ function mtStatus(o, half) {
   const d = w - l;
   return d > 0 ? '自分 ' + d + 'UP' : d < 0 ? '自分 ' + (-d) + 'DOWN' : 'ALL SQUARE';
 }
-function mtComplete(half) {
+function mtComplete(half, o) {
   const from = half === 'front' ? 0 : 9;
-  return state.scores.every(row => row.slice(from, from + 9).every(v => v !== null));
+  o = o === undefined ? state.oppIdx : o;
+  return [state.scores[0], state.scores[o + 1]].every(row => row.slice(from, from + 9).every(v => v !== null));
 }
 function mtHcpHtml(o, h, half) {
   const base = state.hcpBase[o][h], add = state.hcpAdd[o][h] || 0, t = base + add;
@@ -765,12 +771,11 @@ function mtDraw() {
     + `<button class="mt-key mt-key-sub" data-testid="match-key-back" onclick="mtPrev()">◀</button>`;
   const confirmLabel = half === 'front' ? '前半を確定 → 後半のハンデへ' : '後半を確定 → 結果へ';
   const me = state.meView;
-  const halfLabel = half === 'front' ? 'FRONT 9 (OUT)' : 'BACK 9 (IN)';
-  const head = me
-    ? `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${halfLabel}</div>`
+    const head = me
+    ? `<div class="hcp-page-header" style="padding-bottom:10px">`
       + `<div class="mt-title-wrap" style="padding:0"><span>${esc(displayName(0))}のスコア</span></div></div>`
       + `<div class="mt-wrap"><div class="mt-row me mt-head"><div>H</div><div>${esc(displayName(0))}</div></div>${rows}</div>`
-    : `<div class="hcp-page-header" style="padding-bottom:10px"><div class="mt-half">${halfLabel}</div>`
+    : `<div class="hcp-page-header" style="padding-bottom:10px">`
       + `<div class="pm-nav" style="padding:0"><button class="pm-arrow" data-testid="match-prev" onclick="mtMove(-1)" ${o <= 0 ? 'disabled' : ''}>\u25c0</button>`
       + `<div class="mt-title-wrap" data-testid="match-title"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
       + `<button class="pm-arrow" data-testid="match-next" onclick="mtMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>\u25b6</button></div></div>`
@@ -813,14 +818,15 @@ function mtConfirm(half) {
   half = half || matchHalf;
   if (!mtComplete(half)) return;
   if (half === 'front') {
-    state.frontConfirmed = true;
-    if (!state.backConfirmed) {
-      state.addOpts.forEach((a, o) => { a.stackUnit = state.prematch[o].unit; });
-      for (let o = 0; o < state.prematch.length; o++) applyAdd(o);
+    const o = state.oppIdx;
+    state.frontConfirmed[o] = true;
+    if (!state.backConfirmed[o]) {
+      state.addOpts[o].stackUnit = state.prematch[o].unit;
+      applyAdd(o);
     }
     go('backhcp');
   }
-  else { state.backConfirmed = true; go('result'); }
+  else { state.backConfirmed[state.oppIdx] = true; go('result'); }
 }
 function mtBack() { go(state.meView ? 'hub' : matchHalf === 'front' ? 'prematch' : 'backhcp'); }
 
@@ -840,8 +846,8 @@ function applyAdd(oppIdx) {
   state.addOpts[oppIdx].basedOn = pr.diff;
   return pr;
 }
-function bhNeedsReview() {
-  return state.backConfirmed && state.prematch.some((_, o) => state.addOpts[o].basedOn !== bhProposal(o).diff);
+function bhNeedsReview(o) {
+  return state.backConfirmed[o] && state.addOpts[o].basedOn !== bhProposal(o).diff;
 }
 function renderBackHcp() {
   const nOpp = state.prematch.length;
@@ -868,7 +874,7 @@ function renderBackHcp() {
     + `<div class="mt-title-wrap"><span>${esc(displayName(0))} vs ${esc(displayName(o + 1))}</span></div>`
     + `<button class="pm-arrow" data-testid="backhcp-next" onclick="bhMove(1)" ${o >= nOpp - 1 ? 'disabled' : ''}>\u25b6</button></div>`
     + `<div class="bh-result" data-testid="backhcp-result">${result}</div>`
-    + (bhNeedsReview() ? `<div class="bh-note" data-testid="backhcp-review">前半の結果が変わりました。後半ハンデを見直しますか？`
+    + (bhNeedsReview(o) ? `<div class="bh-note" data-testid="backhcp-review">前半の結果が変わりました。後半ハンデを見直しますか？`
         + `<button class="btn-main" data-testid="backhcp-review-apply" onclick="bhReview()">案を作り直す</button></div>` : '')
     + (pr.warnings.includes('cancelled') ? `<div class="bh-note bh-warn" data-testid="backhcp-warn">追加分を置けるホールがありません。相手側のハンデを打ち消す形になっています。必要なら手で直してください。</div>` : '')
     + `<div class="bh-hint">空いているホールに、${fillUnit}打ずつ置きます（試合前と同じ刻み）。</div>`
@@ -900,12 +906,12 @@ function bhCell(h, d) {
   renderBackHcp();
 }
 function bhReview() {
-  for (let o = 0; o < state.prematch.length; o++) applyAdd(o);
+  applyAdd(state.oppIdx);
   commit();
   renderBackHcp();
 }
 function bhConfirm() {
-  state.backConfirmed = true;
+  state.backConfirmed[state.oppIdx] = true;
   go('back');
 }
 
@@ -919,9 +925,10 @@ function hubStatus(ph, oi) {
   if (oi === 'me') return ph === 'front' || ph === 'back' ? `${ph === 'front' ? '前半' : '後半'} ${hubCount(state.scores[0], ph)}/9` : '';
   const p = state.prematch[oi];
   if (ph === 'prematch') return p.total > 0 ? (p.sign > 0 ? 'もらう ' : '与える ') + p.total : '未設定';
-  if (ph === 'front' || ph === 'back') return `${ph === 'front' ? '前半' : '後半'} ${hubCount(state.scores[oi + 1], ph)}/9`;
+  if (ph === 'front') return `前半 ${hubCount(state.scores[oi + 1], ph)}/9${state.frontConfirmed[oi] ? ' ✓' : ''}`;
+  if (ph === 'back') return `後半 ${hubCount(state.scores[oi + 1], ph)}/9${state.backConfirmed[oi] ? ' ✓' : ''}`;
   if (ph === 'backhcp') {
-    if (!state.frontConfirmed) return '前半が未確定';
+    if (!state.frontConfirmed[oi]) return '前半が未確定';
     const d = bhProposal(oi).diff;
     return d < 0 ? `前半 ${-d}ダウン` : d > 0 ? `前半 ${d}アップ` : '前半 引き分け';
   }
@@ -936,19 +943,23 @@ function renderHub() {
   for (let o = 0; o < state.prematch.length; o++) {
     players += btn('hub-player-' + o, esc(displayName(o + 1)), hubStatus(ph, o), ph === 'result', `hubPick(${o})`);
   }
-  const tabs = PHASES.map(([id, label]) => `<button class="hub-tab${id === ph ? ' on' : ''}" data-testid="hub-phase-${id}" onclick="hubPhase('${id}')">${label}</button>`).join('');
   let extra = '';
-  if (scoring) {
-    extra = `<button class="btn-main" data-testid="hub-confirm" ${mtComplete(ph) ? '' : 'disabled'} onclick="mtConfirm('${ph}')">${ph === 'front' ? '前半を確定 → 後半ハンデへ' : '後半を確定 → 結果へ'}</button>`;
-  } else if (ph === 'result') {
-    extra = `<button class="btn-main" data-testid="hub-open-result" onclick="go('result')">結果を見る →</button>`;
-  }
+  if (ph === 'result') extra = `<button class="btn-main" data-testid="hub-open-result" onclick="go('result')">結果を見る →</button>`;
   document.getElementById('hub-root').innerHTML =
-    `<div class="hcp-page-header"><div class="hcp-page-title">プレイヤー一覧</div><div class="hcp-page-sub">段階を選び、名前を押して入力します。</div></div>`
-    + `<div class="hub-tabs">${tabs}</div><div class="pad"><div class="hub-list">${players}</div>${extra}`
+    `<div class="hcp-page-header"><div class="hcp-page-title">プレイヤー一覧</div><div class="hcp-page-sub">上の段階を選び、名前を押して入力します。</div></div>`
+    + `<div class="pad"><div class="hub-list">${players}</div>${extra}`
     + `<button class="mt-back" data-testid="hub-setup" onclick="go('setup')">← 登録（名前を直す）へ戻る</button></div>`;
 }
-function hubPhase(p) { state.phase = p; commit(); renderHub(); }
+function hubPhase(p) { state.phase = p; commit(); renderHub(); renderTopbar(); }
+const NAV = [['prematch', '試合前'], ['front', '前半'], ['backhcp', '後半ハンデ'], ['back', '後半'], ['result', '結果']];
+function renderTopbar() {
+  const onHub = state.step === 'hub';
+  const cur = onHub ? state.phase : state.step;
+  document.getElementById('topbar').innerHTML =
+    `<button class="nav-b nav-hub${onHub ? ' on' : ''}" data-testid="to-hub" onclick="go('hub')">\u2630 一覧</button>`
+    + NAV.map(([id, label]) => `<button class="nav-b${id === cur ? ' on' : ''}" data-testid="nav-${id}" onclick="navTo('${id}')">${label}</button>`).join('');
+}
+function navTo(id) { if (state.step === 'hub') hubPhase(id); else go(id); }
 function hubPick(who) {
   const ph = state.phase || 'prematch';
   if (ph === 'result') return;
@@ -1054,8 +1065,8 @@ function buildResult() {
     }
 
     const sections = [
-      { title: 'OUT', from: 0, to: 8 },
-      { title: 'IN',  from: 9, to: 17 },
+      { title: '1〜9H', from: 0, to: 8 },
+      { title: '10〜18H', from: 9, to: 17 },
       { title: 'TOTAL', from: 0, to: 17 },
     ];
 
@@ -1130,13 +1141,13 @@ function buildResult() {
     t += '</tr>';
   }
 
-  // OUT/IN subtotals
-  t += `<tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.8rem">OUT</td>`;
+  // subtotals
+  t += `<tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:.8rem">1〜9H</td>`;
   players.forEach((_, i) => {
     const s = scores[i].slice(0,9).reduce((a,v,h)=>a+(v??0),0);
     t += `<td class="td-gross">${s}</td>`;
   });
-  t += `</tr><tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:.8rem">IN</td>`;
+  t += `</tr><tr style="background:var(--surface)"><td class="td-h" colspan="1" style="color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:.8rem">10〜18H</td>`;
   players.forEach((_, i) => {
     const s = scores[i].slice(9).reduce((a,v,h)=>a+(v??0),0);
     t += `<td class="td-gross">${s}</td>`;
@@ -1167,7 +1178,8 @@ function showPage(id) {
     p.style.display = '';
   });
   el.classList.add('active');
-  document.getElementById('topbar').style.display = (id === 'page-setup' || id === 'page-hub') ? 'none' : 'block';
+  document.getElementById('topbar').style.display = id === 'page-setup' ? 'none' : 'flex';
+  renderTopbar();
   window.scrollTo(0, 0);
 }
 
